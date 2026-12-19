@@ -38,7 +38,7 @@ window.P3D={
 2:{hr:120,cam:1.15,idle:{reach:{Right:['RightUpLeg','RightLeg',.12,[-.075,0,0],[-1,0,-.3],1,.03],Left:['RightUpLeg','RightLeg',.12,[.07,0,0],[1,0,-.3],1,.03]},rot:{Spine:[.3,0,0],Spine01:[.35,0,0],Spine02:[.25,0,0],Head:[-.55,0,0]}}},
 3:{lids:1,breathAmp:.1,eye:[.189,.046,.05,.028],mouth:.025,hr:108,bed:"lie",lift:.24,breath:260,idle:{arms:{RightArm:V(-.22,-1,-.12),RightForeArm:V(-.12,-1,-.08),LeftArm:V(.22,-1,-.12),LeftForeArm:V(.12,-1,-.08)}},poses:{push:{arms:{RightArm:V(-.75,-1,.25),RightForeArm:V(-.5,-1,.35),LeftArm:V(.55,-.25,.8),LeftForeArm:V(-.25,.35,.9)},rot:{Head:[0,-.3,0]}}}},
 4:{seated:1,hr:88},
-5:{lids:1,raiseRoll:.3,raiseFore:.3,eye:[.113,.0395,.034,.02],hr:80,bed:"lie",murmur:1,idle:{arms:{RightArm:V(-.22,-1,-.12),RightForeArm:V(-.12,-1,-.08),LeftArm:V(.22,-1,-.12),LeftForeArm:V(.12,-1,-.08)}},poses:{raise:{arms:{RightArm:V(-.1,.1,1),RightForeArm:V(-.05,.3,1)}},grip:{arms:{RightArm:V(-.25,-.5,.8),RightForeArm:V(-.1,-.1,1)}}}},
+5:{lids:1,raiseRoll:.3,raiseFore:.3,eye:[.113,.0395,.034,.02],hr:80,bed:"lie",murmur:1,idle:{arms:{RightArm:V(-.22,-1,-.12),RightForeArm:V(-.12,-1,-.08),LeftArm:V(.22,-1,-.12),LeftForeArm:V(.12,-1,-.08)}},poses:{look:{rot:{Head:[0,-.5,0],neck:[0,-.22,0]}},raise:{arms:{RightArm:V(-.1,.1,1),RightForeArm:V(-.05,.3,1)}},grip:{arms:{RightArm:V(-.25,-.5,.8),RightForeArm:V(-.1,-.1,1)}}}},
 6:{hr:84,idle:{reach:{Right:['Hips','Spine01',.5,[-.13,0,0],[-1,-.15,.1],1,.035]},rot:{Head:[.04,0,0],neck:[-.06,0,0]}}},
 7:{hr:72,bed:"sit",idle:{arms:{RightArm:V(-.05,-1,.35),RightForeArm:V(.25,.35,1),LeftArm:V(.05,-1,.35),LeftForeArm:V(-.25,.35,1)}}}}
 const colors=['388c97','5279af','7977ad','427e72','537a8b','aa7260','827099','38879c'],letters='ABCDEFGH',actions=['觀察','呼喚','你叫什麼名字？','這裡是哪裡？','現在是什麼時候？','握我的手','按壓肩膀','把手舉起來','請站起來']
@@ -274,8 +274,8 @@ window.showTap=(x,y)=>{const t=document.querySelector('.tap');if(!t)return;t.sty
 function tapBone(n){const cv=document.querySelector('.c3');if(!cv||!B[n])return;let q=wp(n);if(n==='RightArm'&&B.neck)q=q.lerp(wp('neck'),.22).add(new THREE.Vector3(0,.02,0));const p=q.project(C);showTap((p.x+1)/2*cv.clientWidth,(1-p.y)/2*cv.clientHeight)}
 window.talkFor=ms=>{talkUntil=performance.now()+ms}
 window.pose3d=(a,text,able)=>{if(mesh&&(a===6||a===5)&&!(performance.now()-(window._tapped||0)<400))tapBone(a===6?'RightArm':'RightHand');window._q=[a,text,able];if(!mesh)return;const cfg=window.P3D[pid]||{},now=performance.now();clearTimeout(hold)
-let name='rest';if(a===5&&able)name='grip';if(a===7&&able)name='raise';if(a===6)name=cfg.pain||'push'
-clearTimeout(window._r1);if(name==='push'&&!(cfg.poses||{}).push){tau=170;setPose('push');window._r1=setTimeout(()=>{tau=300;setPose('push2')},520)}else{tau=name==='raise'?560:name==='grip'?300:a===6?160:220;setPose(name)}if(a===6||a===5&&able||name==='raise')hold=setTimeout(()=>settle(cfg),window._hold||(a===6?2700:name==='raise'?3800:2600))
+let name='rest';if(a===1&&(cfg.poses||{}).look)name='look';if(a===5&&able)name='grip';if(a===7&&able)name='raise';if(a===6)name=cfg.pain||'push'
+clearTimeout(window._r1);if(name==='push'&&!(cfg.poses||{}).push){tau=170;setPose('push');window._r1=setTimeout(()=>{tau=300;setPose('push2')},520)}else{tau=name==='raise'?560:name==='grip'?300:name==='look'?520:a===6?160:220;setPose(name)}if(a===6||a===5&&able||name==='raise')hold=setTimeout(()=>settle(cfg),window._hold||(a===6?2700:name==='raise'?3800:2600))
 const speaks=/「/.test(text||'')||a===2&&text&&text.startsWith('（病人正確');if(speaks)talkUntil=now+Math.min(4200,900+(text||'').length*110);else talkUntil=0
 if(a===1&&cfg.nod!==false&&speaks)nodUntil=now+1100}
 function settle(cfg){tau=650;setPose('rest');const lie=cfg.bed==='lie';if(tgt.Head)tgt.Head.multiply(E(lie?.12:.16,0,lie?0:.05));if(!lie&&tgt.Spine02)tgt.Spine02.multiply(E(.07,0,0));if(!lie&&tgt.Spine01)tgt.Spine01.multiply(E(.04,0,0));hold=setTimeout(()=>{tau=1100;setPose('rest')},1300)}
