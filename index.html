@@ -1,0 +1,386 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>奪命急診室｜人物美化實驗</title>
+<meta name="claude:search" content="急診室意識評估小遊戲：選擇一位病人，對著病人說話或按按鈕觀察、呼喚、問問題、下指令與按壓肩膀，看病人的反應來評估昏迷指數 GCS。深藍色醫療監視器風格，附病人插圖。">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08141f;color:#eff7ff;font:16px/1.6 system-ui,sans-serif;--mint:#60ecd2;--line:#294050}header{border-bottom:1px solid var(--line);background:#0c1b28}nav,main{width:min(1080px,92%);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}nav{height:72px;letter-spacing:2px;font-size:19px}nav b{display:flex;align-items:center;gap:12px}small,label{color:var(--mint);font:bold 12px monospace;letter-spacing:2px}main{padding:5vh 0}h1{font-size:34px;margin:6px 0}p{color:#acbfcc;margin:0 0 25px}button{font:inherit;color:inherit;cursor:pointer;background:#132635;border:1px solid var(--line);border-radius:12px;padding:11px}button:hover,button:focus-visible,.active{border-color:var(--mint);color:var(--mint);background:#193744}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card{overflow:hidden;padding:0;transition:.2s}.card:hover{transform:translateY(-3px)}.scan{background:linear-gradient(#94cbea0b 1px,transparent 1px),linear-gradient(90deg,#94cbea0b 1px,transparent 1px),radial-gradient(ellipse at center,var(--t,#254657),#10202f 82%);background-size:26px 26px,26px 26px,auto;position:relative}.scan svg{display:block;width:100%}.card .scan:before,.card .scan:after{content:'';position:absolute;top:14px;left:14px;width:12px;height:12px;border:solid #a1cddd66;border-width:2px 0 0 2px}.card .scan:after{left:auto;right:14px;transform:scaleX(-1)}footer{padding:13px 19px;font-size:20px;font-weight:bold}footer span{color:var(--mint);font-size:24px}.exam{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px}.stage,.panel{border:1px solid var(--line);border-radius:18px;overflow:hidden}.stage{display:grid;place-items:center}.stage svg{height:min(66vh,610px)}.panel{padding:22px;background:#0e1e2c}.reply{padding:16px;background:#0a1722;border-left:3px solid var(--mint);min-height:128px;margin-bottom:16px}article{font-size:19px;margin-top:6px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}.mic{background:var(--mint);color:#09222a;font-weight:bold;width:100%}aside{font-size:14px;color:#afc6d5;margin:8px 0 16px}.shut .open,.closed{display:none}.shut .closed{display:block}
+@media(max-width:740px){.grid{grid-template-columns:1fr 1fr;gap:12px}main{padding:20px 0}nav{height:56px;font-size:16px}small{letter-spacing:1px;font-size:10px}h1{font-size:26px}footer{padding:6px 12px;font-size:17px}.exam{grid-template-columns:1fr;gap:10px}.stage svg{height:38vh;min-height:295px}.panel{padding:12px}.reply{min-height:0;margin-bottom:10px;padding:9px}article{font-size:16px}aside{margin:6px 0}button{padding:8px}}
+.controls[hidden]{display:none}.stage svg.tap{position:absolute;width:74px;height:92px;display:block;left:0;top:0;pointer-events:none;opacity:0;transform-origin:50% 50%;filter:drop-shadow(0 6px 8px #0006)}.stage svg.tap.on{animation:tap 1.3s ease-out}@keyframes tap{0%{opacity:0;transform:translate(var(--x),var(--y)) translate(-50%,-55%) translate(-34px,-26px) rotate(118deg) scale(.82)}28%{opacity:1;transform:translate(var(--x),var(--y)) translate(-50%,-55%) rotate(118deg) scale(.8)}45%{transform:translate(var(--x),var(--y)) translate(-50%,-55%) translate(5px,5px) rotate(118deg) scale(.76,.72)}75%{opacity:1;transform:translate(var(--x),var(--y)) translate(-50%,-55%) translate(5px,5px) rotate(118deg) scale(.76,.72)}100%{opacity:0;transform:translate(var(--x),var(--y)) translate(-50%,-55%) translate(-26px,-20px) rotate(118deg) scale(.8)}}main{width:min(1500px,96%)}.exam:has(.has3d){grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.thumb{display:block;width:100%;aspect-ratio:13/8;object-fit:cover;object-position:center top}.stage{position:relative}.c3{display:none;width:100%;height:min(74vh,800px);touch-action:none;cursor:grab}.has3d svg:not(.tap){display:none}.has3d .c3{display:block}.has3d{background:#dfe8e6}.mutebtn{display:none;position:absolute;top:10px;left:10px;z-index:3;font:600 15px system-ui;padding:8px 14px;border-radius:20px;border:1px solid #9bb;background:#fffd;color:#244;cursor:pointer}.has3d .mutebtn{display:block}.viewbtn{display:none;position:absolute;top:10px;right:10px;z-index:3;font:600 15px system-ui;padding:8px 14px;border-radius:20px;border:1px solid #9bb;background:#fffd;color:#244;cursor:pointer}.has3d .viewbtn{display:block}.viewbtn.free{background:#2c6e6a;color:#fff}.hint3{display:none;position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:13px;color:#2c4a52;margin:0}.has3d .hint3{display:block}@media(max-width:740px){.c3{height:42vh;min-height:295px}}.hand .hx,.hand.fist .hf{display:none}.hand.fist .hx{display:inline}
+dialog{width:min(390px,92%);color:inherit;padding:26px}dialog::backdrop{background:#08141ff5}
+input{display:block;width:100%;padding:12px;margin-top:12px;background:#08141f;border:1px solid var(--line);border-radius:8px;font-size:20px;color:white}
+dialog p{margin:4px 0 12px;min-height:26px;color:#ffada6}dialog button{flex:1}
+</style>
+<header><nav><b><svg width="36" height="36" viewBox="0 0 36 36"><path fill="#60ecd2" d="M12 1H24V12H35V24H24V35H12V24H1V12H12Z"/><path stroke="#09232d" stroke-width="2" fill="none" d="M1 18H12L15 12L19 24L22 18H35"/></svg>奪命急診室</b><small>GCS　/　意識評估</small></nav></header>
+<main id="app"></main>
+<dialog class="panel" aria-labelledby="devtitle"><form>
+<h1 id="devtitle">開發者介面</h1>
+<label for="pin">輸入密碼以顯示操作按鈕</label>
+<input id="pin" type="password" inputmode="numeric" autocomplete="off" required autofocus>
+<p role="alert"></p><div class="row"><button type="button" onclick="gate.close()">取消</button><button class="unlock">解鎖</button></div>
+</form></dialog>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>
+const rows=[
+['躺著不動，呼吸一陣快一陣慢。頭部後方的紗布滲著血。','沒有任何反應。','沒有聲音。','沒有聲音。','沒有聲音。','手沒有動。','沒有發出聲音。手臂和腳突然僵直伸直，手腕往內翻。'],
+['臉色蒼白，一手按著左肩，衣服上有血。','「我聽得到，不用那麼大聲……」','','「工廠……我剛才在工廠講完話……這裡還是工廠嗎？」','「早上吧……我要回去開會。」（此時是傍晚）','用右手握住，力氣還可以。','「你幹什麼！」把你的手推開。'],
+['咬著牙，兩手壓著腿上的傷口，身上還穿著盔甲。','「別管我！先去救我的部下！」','','「這座島的海灘……我們的船停在礁石外面，靠不過來。」','「四月底，天剛亮的時候。我記得很清楚，我們一早就上岸了。」','用力握住，還想撐著站起來。','「我腿上的痛已經夠多了！」把你的手撥開。'],
+['呼吸又快又淺，偶爾咳嗽，額頭發燙。一隻腳包著紗布，發黑。','頭微微轉向你，又沒有動靜了。','「……鐵……血……」','「皇帝……叫皇帝來……」','「……戰爭……」然後沒有聲音。','沒有照做。','皺眉，手伸過來想把你的手撥開。'],
+['坐在輪椅上，臉色灰白，講話時有點喘。','「我很好，只是有點累。桌上還有一堆公文等我看。」','','「首都的海軍醫院。我女兒硬要我來做檢查。」','「三月底，戰爭還沒打完的春天。」','用力握住，握得很穩。','「你這是在做什麼？」'],
+['躺著，臉發紅，嘴裡小聲喃喃自語，聽不清楚。','喃喃自語停了下來，頭轉向你。','','「這裡……是我的醫院吧？我還要看診……」','「今天晚上要去開會……演講稿還沒寫完……」','慢慢握住。','皺眉說「痛……」'],
+['皮膚偏黃，肚子脹大，看起來很疲倦。','「我聽得到……你們辛苦了。」','','「北方的一間醫院……我北上來開會，談和平統一的事。」','「應該是秋天吧……會議還沒開完……」（此時已是隔年春天）','慢慢握住，力氣比較弱，但有照做。','「哎唷……我已經夠痛了。」'],
+['坐在床邊，精神不錯，正在看報紙。','「大夫，我等老半天兒了，我就是有點兒頭暈，到底啥時候兒能回家？」','','「急診室兒啊。當年兒我在這島上蓋了頭一條鐵道，如今連醫院都這麼大兒了。」','「今兒個晚上，我清楚得很，你們別再問了。」','用力握住。','「你這大夫怎麼回事兒！」']
+]
+const VOICE={1:[1,3,4,6],2:[1,3,4,6],3:[2,3,4],4:[1,3,4,6,8],5:[3,4,6],6:[1,3,4,6],7:[1,3,4,6]}
+const M3D={0:"models/A.glb",1:"models/B.glb",2:"models/C.glb",3:"models/D.glb",4:"models/E.glb",5:"models/F.glb",6:"models/G.glb",7:"models/H.glb"}
+const V=(x,y,z)=>{const l=Math.hypot(x,y,z);return{x:x/l,y:y/l,z:z/l}}
+window.P3D={
+0:{pain:"rigid",unskin:.085,unskinLow:1,legZ:.1,nod:false,still:1,hr:45,bed:"lie",breath:520,idle:{arms:{RightArm:V(-.22,-1,-.12),RightForeArm:V(-.12,-1,-.08),LeftArm:V(.22,-1,-.12),LeftForeArm:V(.12,-1,-.08)}},poses:{rigid:{arms:{RightArm:V(-.26,-1,.04),RightForeArm:V(-.26,-1,.06),LeftArm:V(.26,-1,.04),LeftForeArm:V(.26,-1,.06)},roll:{RightArm:1.15,LeftArm:-1.15,RightForeArm:.7,LeftForeArm:-.7},rot:{Head:[-.35,0,0]}}}},
+1:{hr:130,idle:{reach:{Right:['LeftShoulder','LeftArm',.6,[-.05,-.04,0],[-.25,-.75,1.1],1,.02]},roll:{RightForeArm:-.5}}},
+2:{hr:120,cam:1.15,idle:{reach:{Right:['RightUpLeg','RightLeg',.12,[-.075,0,0],[-1,0,-.3],1,.03],Left:['RightUpLeg','RightLeg',.12,[.07,0,0],[1,0,-.3],1,.03]},rot:{Spine:[.3,0,0],Spine01:[.35,0,0],Spine02:[.25,0,0],Head:[-.55,0,0]}}},
+3:{lids:1,breathAmp:.1,eye:[.189,.046,.05,.028],mouth:.025,hr:108,bed:"lie",lift:.24,breath:260,idle:{arms:{RightArm:V(-.22,-1,-.12),RightForeArm:V(-.12,-1,-.08),LeftArm:V(.22,-1,-.12),LeftForeArm:V(.12,-1,-.08)}},poses:{push:{arms:{RightArm:V(-.75,-1,.25),RightForeArm:V(-.5,-1,.35),LeftArm:V(.35,-.15,1),LeftForeArm:V(-.55,-.1,.85)},rot:{Head:[0,-.3,0]}}}},
+4:{seated:1,hr:88},
+5:{lids:1,raiseRoll:.3,raiseFore:.3,eye:[.113,.0395,.034,.02],hr:80,bed:"lie",murmur:1,idle:{arms:{RightArm:V(-.22,-1,-.12),RightForeArm:V(-.12,-1,-.08),LeftArm:V(.22,-1,-.12),LeftForeArm:V(.12,-1,-.08)}},poses:{raise:{arms:{RightArm:V(-.1,.1,1),RightForeArm:V(-.05,.3,1)}},grip:{arms:{RightArm:V(-.25,-.5,.8),RightForeArm:V(-.1,-.1,1)}}}},
+6:{hr:84,idle:{reach:{Right:['Hips','Spine01',.5,[-.13,0,0],[-1,-.15,.1],1,.035]},rot:{Head:[.04,0,0],neck:[-.06,0,0]}}},
+7:{hr:72,bed:"sit",idle:{arms:{RightArm:V(-.05,-1,.35),RightForeArm:V(.25,.35,1),LeftArm:V(.05,-1,.35),LeftForeArm:V(-.25,.35,1)}}}}
+const colors=['388c97','5279af','7977ad','427e72','537a8b','aa7260','827099','38879c'],letters='ABCDEFGH',actions=['觀察','呼喚','你叫什麼名字？','這裡是哪裡？','現在是什麼時候？','握我的手','按壓肩膀','把手舉起來','請站起來']
+let i,timer,rec,awake
+const P=[
+{skin:'#d8bfae',hair:'#2a211c',hairT:'messy',beard:'chin',bc:'#2a211c',cloth:'#22252b',pants:'#1c1f25',top:'suit',tie:'bow',sx:.9,sy:1.1},
+{skin:'#e6cbb6',hair:'#8a4f2c',hairT:'bald',beard:'goatee',bc:'#8a4f2c',cloth:'#2f3238',pants:'#26292e',top:'suit',tie:'tie'},
+{skin:'#c99a74',hair:'#3a2618',hairT:'full',beard:'full',bc:'#3a2618',cloth:'#8e2f2f',pants:'#4a3324',top:'armor'},
+{skin:'#e8b9a2',hair:'#e9e6df',hairT:'bald2',beard:'walrus',bc:'#efece6',cloth:'#e6e1d6',pants:'#c9c3b6',top:'night',sx:1.1,sy:1.02,belly:1},
+{skin:'#cfc6bc',hair:'#a9a9a4',hairT:'back',beard:'',cloth:'#5a5f66',pants:'#3f444b',top:'suit',tie:'tie',glass:'pince',cape:1},
+{skin:'#e8b296',hair:'#16130f',hairT:'short',beard:'',bc:'#16130f',cloth:'#6b6a63',pants:'#45443f',top:'suit',tie:'tie',glass:'round'},
+{skin:'#dcc074',hair:'#1b1712',hairT:'short',beard:'sun',bc:'#1b1712',cloth:'#5d6659',pants:'#4a5247',top:'zs',belly:1},
+{skin:'#dfbb98',hair:'#121212',hairT:'qing',beard:'qing',bc:'#1a1714',cloth:'#1f2f55',pants:'#1a2440',top:'qing'}]
+function sh(h,a){h=h.replace('#','');const c=[0,2,4].map(k=>Math.max(0,Math.min(255,parseInt(h.substr(k,2),16)+a)));return'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
+function cyl(id,c){return`<linearGradient id="${id}"><stop stop-color="${sh(c,-70)}"/><stop offset=".3" stop-color="${sh(c,25)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${sh(c,-80)}"/></linearGradient>`}
+function braid(c){const pts=[];for(let i=0;i<=16;i++){const t=i/16,x=(1-t)**3*203+3*(1-t)**2*t*226+3*(1-t)*t*t*206+t**3*216,y=(1-t)**3*66+3*(1-t)**2*t*100+3*(1-t)*t*t*150+t**3*196;pts.push([x,y])}
+let o='';for(let i=0;i<16;i++){const[a,b]=[pts[i],pts[i+1]],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI,w=8.5-i*.25,side=i%2?1:-1
+o+=`<ellipse cx="${(mx+side*1.8).toFixed(1)}" cy="${my.toFixed(1)}" rx="${(Math.hypot(b[0]-a[0],b[1]-a[1])*.85).toFixed(1)}" ry="${(w/2).toFixed(1)}" transform="rotate(${(ang+side*28).toFixed(1)} ${(mx+side*1.8).toFixed(1)} ${my.toFixed(1)})" fill="url(#br)" stroke="${sh(c,-10)}" stroke-width=".8"/><path d="M${(mx+side*1.8-2).toFixed(1)} ${(my-1).toFixed(1)}l4 1" stroke="#ffffff30" stroke-width="1"/>`}
+const e=pts[16];return`<defs><linearGradient id="br"><stop stop-color="#000"/><stop offset=".45" stop-color="${sh(c,60)}"/><stop offset="1" stop-color="#000"/></linearGradient></defs>${o}<rect x="${e[0]-4}" y="${e[1]-2}" width="8" height="5" rx="1.5" fill="#c0392b"/><path d="M${e[0]-3} ${e[1]+3}l-1 12M${e[0]} ${e[1]+3}v14M${e[0]+3} ${e[1]+3}l1 12" stroke="${sh(c,25)}" stroke-width="1.5" stroke-linecap="round"/>`}
+function hairSVG(t,c,n){const g=`url(#hr${n})`
+return{messy:`<path fill="${g}" d="M116 60Q108 14 160 10Q214 12 205 60Q200 40 182 34Q170 44 152 36Q130 38 116 60Z"/><path d="M128 30q8-10 20-8M170 24q12 0 18 10" stroke="${sh(c,40)}" stroke-width="2" fill="none" opacity=".6"/>`,
+bald:`<path fill="${g}" d="M118 48Q114 66 121 80L127 66Q124 56 126 48Z"/><path fill="${g}" d="M202 48Q206 66 199 80L193 66Q196 56 194 48Z"/>`,
+bald2:`<path fill="${g}" d="M118 50Q112 64 120 76L126 62Z M202 50Q208 64 200 76L194 62Z"/>`,
+full:`<path fill="${g}" d="M114 74Q104 12 160 10Q216 12 206 74Q204 48 194 40Q178 30 160 32Q140 30 126 40Q116 48 114 74Z"/>`,
+back:`<path fill="${g}" d="M119 52Q118 18 160 15Q202 18 201 52Q194 32 172 28Q160 26 148 28Q126 32 119 52Z"/><path d="M134 26q26-8 52 0" stroke="${sh(c,40)}" stroke-width="2" fill="none" opacity=".7"/>`,
+short:`<path fill="${g}" d="M117 56Q114 14 160 12Q206 14 203 56Q200 36 186 30Q170 26 146 22L144 30Q128 36 117 56Z"/><path d="M146 22L144 31" stroke="${sh(c,-20)}" stroke-width="2"/>`,
+qing:`<path d="M116 52Q116 10 160 9Q204 10 204 52Z" fill="url(#hr${n})"/><path d="M160 9V52M138 13Q132 30 130 52M182 13Q188 30 190 52" stroke="#333" stroke-width="1.5"/><path d="M116 50H204" stroke="#2c2c2c" stroke-width="5"/><circle cx="160" cy="8" r="6" fill="#c0392b"/>${braid(c)}`}[t]||''}
+function beardSVG(t,c,n){const g=`url(#bd${n})`
+return{chin:`<path fill="${g}" d="M120 70Q120 112 160 122Q200 112 200 70Q196 94 182 102Q168 106 160 106Q150 106 138 102Q124 94 120 70Z"/>`,
+goatee:`<path fill="${g}" d="M144 85Q160 77 176 85Q170 91 160 89Q150 91 144 85Z"/><path fill="${g}" d="M147 95Q160 92 173 95L168 114Q160 120 152 114Z"/>`,
+full:`<path fill="${g}" d="M118 70Q116 132 160 138Q204 132 202 70Q196 92 178 96Q160 90 142 96Q124 92 118 70Z"/><path fill="${g}" d="M142 86Q160 78 178 86Q172 93 160 90Q148 93 142 86Z"/>`,
+walrus:`<path fill="${g}" d="M136 84Q160 72 184 84Q196 100 188 104Q174 92 160 93Q146 92 132 104Q124 100 136 84Z"/>`,
+smallm:`<path fill="${g}" d="M151 84Q160 80 169 84Q165 88 160 87Q155 88 151 84Z"/>`,
+sun:`<path fill="${g}" d="M142 86Q160 76 178 86Q182 92 175 91Q160 85 145 91Q138 92 142 86Z"/>`,
+qing:`<path d="M152 85Q142 90 138 110M168 85Q178 90 182 110" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/><path fill="${g}" d="M154 99Q160 97 166 99L162 128Q160 132 158 128Z"/>`}[t]||''}
+function topSVG(p,n){const t=p.top
+if(t==='armor')return`<path fill="url(#mt${n})" d="M108 122Q160 104 212 122L214 250Q160 268 106 250Z"/><path d="M112 168Q160 156 208 168M110 212Q160 200 210 212M160 112V258" stroke="#5e6b76" stroke-width="2.5" fill="none"/>${[130,190].map(x=>`<circle cx="${x}" cy="140" r="3" fill="#dfe6ea"/><circle cx="${x}" cy="190" r="3" fill="#dfe6ea"/>`).join('')}<path d="M112 126Q160 112 208 126" stroke="#eef3f6" stroke-width="3" fill="none" opacity=".7"/>`
+if(t==='night')return`<path d="M160 118V270" stroke="${sh(p.cloth,-40)}" stroke-width="3"/>${[150,180,210,240].map(y=>`<circle cx="160" cy="${y}" r="3" fill="#fff"/>`).join('')}<path d="M136 112L160 128L184 112" stroke="${sh(p.cloth,-40)}" stroke-width="3" fill="none"/>`
+if(t==='zs')return`<path d="M138 108H182L180 122H140Z" fill="${sh(p.cloth,-25)}"/><path d="M160 122V280" stroke="${sh(p.cloth,-45)}" stroke-width="3"/>${[136,166,196,226,256].map(y=>`<circle cx="160" cy="${y}" r="3.5" fill="${sh(p.cloth,-60)}"/>`).join('')}${[[126,150],[194,150],[124,222],[196,222]].map(([x,y])=>`<rect x="${x-16}" y="${y}" width="32" height="${y<200?24:34}" rx="3" fill="none" stroke="${sh(p.cloth,-45)}" stroke-width="2.5"/><path d="M${x-16} ${y+8}H${x+16}" stroke="${sh(p.cloth,-45)}" stroke-width="2"/>`).join('')}`
+if(t==='qing'){let beads='';for(let i=0;i<=36;i++){const t2=i/36,ang=Math.PI*t2,x=160-Math.cos(ang)*46,y=116+Math.sin(ang)*148;beads+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i%12?2.6:4}" fill="${i%12?'#8a5a2b':'#2e8b57'}"/>`}
+return`<path d="M134 110Q160 128 186 110L184 120Q160 138 136 120Z" fill="#14203d"/><path d="M160 128V285" stroke="#0e1730" stroke-width="2.5"/>${[146,176,206,236,266].map(y=>`<circle cx="160" cy="${y}" r="2.8" fill="#c9a54a"/>`).join('')}
+<rect x="122" y="160" width="76" height="72" rx="3" fill="#1b2c55" stroke="#c9a54a" stroke-width="2.5"/><rect x="126" y="164" width="68" height="64" rx="2" fill="none" stroke="#c9a54a" stroke-width="1" opacity=".7"/>
+<path d="M128 220q6-5 12 0t12 0 12 0 12 0 12 0 6 0M128 226q6-5 12 0t12 0 12 0 12 0 12 0 6 0" stroke="#6fa8c8" stroke-width="1.6" fill="none"/>
+<path d="M132 178q6-6 12 0q-3 4-8 3M178 176q6-6 12 0q-3 4-8 3" stroke="#e9dcc0" stroke-width="1.4" fill="none"/>
+<path d="M146 204Q150 186 168 190Q182 194 186 206Q172 200 160 210Q150 214 146 204Z" fill="#f4f1ea"/><path d="M168 190Q166 178 172 172" stroke="#f4f1ea" stroke-width="3" fill="none"/><circle cx="173" cy="171" r="2.6" fill="#d3302b"/><path d="M175 172l6 2" stroke="#3a3a3a" stroke-width="1.6"/><path d="M148 202Q140 196 136 186Q150 190 156 198" fill="#2a2a2a"/><path d="M158 208l-4 10M164 207l-2 10" stroke="#3a3a3a" stroke-width="1.3"/>
+${beads}`}
+return`<path d="M134 110L160 168L186 110Z" fill="#f2f2ee"/><path d="M134 110L150 178L130 200M186 110L170 178L190 200" stroke="${sh(p.cloth,-45)}" stroke-width="3" fill="none"/>${p.tie==='bow'?'<path d="M148 120L160 126L172 120V134L160 128L148 134Z" fill="#0f0f12"/>':`<path d="M156 118H164L168 160L160 172L152 160Z" fill="${n===1?'#3a2b2b':n===4?'#2c3e66':'#5a2a2a'}"/>`}<circle cx="160" cy="208" r="3" fill="${sh(p.cloth,-50)}"/><circle cx="160" cy="236" r="3" fill="${sh(p.cloth,-50)}"/>`}
+
+const EY=[
+{rx:8,ry:4,tilt:4,iris:'#6f7a80',lid:4,bag:1,brow:'M130 54Q141 46 153 52M167 52Q179 46 190 54',bw:5},
+{rx:8,ry:3.2,tilt:-5,iris:'#5a4030',lid:3,bag:0,brow:'M131 53Q142 47 153 51M167 51Q178 47 189 53',bw:4},
+{rx:8.5,ry:4.6,tilt:0,iris:'#3b2516',lid:3.5,bag:0,brow:'M130 52Q142 45 154 50M166 50Q178 45 190 52',bw:6},
+{rx:9.5,ry:6,tilt:3,iris:'#7d93a6',lid:3,bag:2,brow:'M127 52Q141 40 155 50M165 50Q179 40 193 52',bw:8},
+{rx:8,ry:4.4,tilt:2,iris:'#6b8fb3',lid:2.5,bag:1,brow:'M131 54Q142 49 153 52M167 52Q178 49 189 54',bw:3},
+{rx:7.5,ry:4,tilt:-2,iris:'#2a1c14',lid:3,bag:0,brow:'M132 53Q142 49 152 52M168 52Q178 49 188 53',bw:4},
+{rx:8,ry:4.2,tilt:-1,iris:'#2e2018',lid:3,bag:1,brow:'M131 53Q142 48 153 52M167 52Q178 48 189 53',bw:4},
+{rx:8,ry:2.8,tilt:-6,iris:'#1e1410',lid:2.5,bag:0,brow:'M132 54Q143 51 153 53M167 53Q177 51 188 54',bw:3}]
+function rnd(seed){let x=seed*9301+49297;return()=>((x=(x*9301+49297)%233280)/233280)}
+function eyeSVG(n,full,skin,hc){const e=EY[n],dk='#1d1512',rx=e.rx*.85,ry=Math.max(3,e.ry*.8)
+const one=(cx,m)=>{const t=e.tilt*.6*m,x1=cx-rx,x2=cx+rx,cy=62
+const L=[x1,cy+(m<0?-t/2:t/2)],R=[x2,cy+(m<0?t/2:-t/2)]
+const top=`M${L[0]} ${L[1]}C${cx-rx*.6} ${cy-ry*1.9} ${cx+rx*.5} ${cy-ry*2.1} ${R[0]} ${R[1]}`
+const almond=`${top}C${cx+rx*.5} ${cy+ry*1.3} ${cx-rx*.6} ${cy+ry*1.35} ${L[0]} ${L[1]}Z`,id=`ec${n}${m>0?1:0}`,ir=ry*1.15
+return`<ellipse cx="${cx}" cy="${cy-2}" rx="${rx+3}" ry="${ry+4}" fill="${sh(skin,-38)}" opacity=".35"/><path d="${almond}" fill="url(#sc${n})"/><clipPath id="${id}"><path d="${almond}"/></clipPath><g clip-path="url(#${id})"><circle cx="${cx+m*.6}" cy="${cy+.4}" r="${ir}" fill="url(#ir${n})"/><circle cx="${cx+m*.6}" cy="${cy+.4}" r="${ir}" fill="none" stroke="${sh(e.iris,-70)}" stroke-width="1"/><circle cx="${cx+m*.6}" cy="${cy+.4}" r="${ir*.42}" fill="#080605"/><ellipse cx="${cx}" cy="${cy-ry*1.1}" rx="${rx}" ry="${ry*.9}" fill="#3a2a2240"/></g><circle cx="${cx+m*.6+ir*.35}" cy="${cy-ir*.35}" r="1.1" fill="#fff"/><circle cx="${cx+m*.6-ir*.4}" cy="${cy+ir*.35}" r=".7" fill="#fff" opacity=".8"/><path d="${top}" stroke="${dk}" stroke-width="${1.6+e.lid*.35}" fill="none" stroke-linecap="round"/><path d="M${L[0]+2} ${cy-ry*1.5-3}C${cx-rx*.4} ${cy-ry*2.4-3} ${cx+rx*.4} ${cy-ry*2.5-3} ${R[0]-1} ${cy-ry*1.4-3}" stroke="${sh(skin,-55)}" stroke-width="1.2" fill="none" opacity=".75"/><path d="M${L[0]+2} ${L[1]+1.2}C${cx-rx*.5} ${cy+ry*1.25} ${cx+rx*.5} ${cy+ry*1.2} ${R[0]-1.5} ${R[1]+.8}" stroke="${sh(skin,-60)}" stroke-width="1" fill="none" opacity=".7"/>${e.bag?Array.from({length:e.bag},(_,j)=>`<path d="M${x1+3} ${cy+ry+3.5+j*2.8}Q${cx} ${cy+ry+8+j*3} ${x2-3} ${cy+ry+3.5+j*2.8}" stroke="${sh(skin,-45)}" stroke-width="1.1" fill="none" opacity=".55"/>`).join(''):''}`}
+return`<g class="open">${one(143,-1)}${one(177,1)}</g><path d="${e.brow}" stroke="${full&&n===3?'#efece6':sh(hc,-10)}" stroke-width="${full?e.bw:4}" stroke-linecap="round" fill="none"/>${full?brStr(e.brow,full&&n===3?'#ffffff':sh(hc,30),n):''}`}
+function brStr(d,c,n){const r=rnd(n+11);const m=d.match(/-?\d+(\.\d+)?/g).map(Number);let o='';for(const seg of[m.slice(0,6),m.slice(6,12)])for(let i=0;i<14;i++){const t=i/13,x=(1-t)**2*seg[0]+2*(1-t)*t*seg[2]+t*t*seg[4],y=(1-t)**2*seg[1]+2*(1-t)*t*seg[3]+t*t*seg[5];o+=`M${x.toFixed(1)} ${(y+2-r()*3).toFixed(1)}l${(r()*6-1).toFixed(1)} ${(-r()*3).toFixed(1)}`}return`<path d="${o}" stroke="${c}" stroke-width=".9" opacity=".7" fill="none"/>`}
+function strands(n,c,cx,cy,r0,r1,a0,a1,count,wave,seed){const r=rnd(seed);let o='';for(let i=0;i<count;i++){const a=a0+(a1-a0)*r(),rr=r1*(.85+r()*.3),sx=cx+Math.cos(a)*r0,sy=cy+Math.sin(a)*r0,ex=cx+Math.cos(a)*rr,ey=cy+Math.sin(a)*rr,mx=(sx+ex)/2+(r()-.5)*wave,my=(sy+ey)/2+(r()-.5)*wave;o+=`<path d="M${sx.toFixed(1)} ${sy.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" stroke="${sh(c,Math.round((r()-.45)*70))}" stroke-width="${(.6+r()*1.4).toFixed(2)}" opacity="${(.5+r()*.5).toFixed(2)}"/>`}return`<g fill="none" stroke-linecap="round">${o}</g>`}
+function hairReal(t,c,n,full){const base=hairSVG(t,c,n);if(!full||t==='qing')return base
+const shapes=base.match(/<path fill="url\(#hr\d\)"[^>]*\/>/g)||[];const clip=shapes.map(x=>x.replace(/fill="[^"]*"/,'')).join('')
+const P2={messy:[160,70,10,80,3.4,6.0,260,10],bald:[160,64,40,70,2.4,3.9,120,6],bald2:[160,64,40,70,2.4,3.9,80,6],full:[160,74,8,80,3.3,6.1,300,12],back:[160,90,30,82,3.7,5.7,220,4],short:[148,80,20,76,3.4,6.0,240,5]}[t]
+let extra=P2?strands(n,c,...P2.slice(0,6),P2[6],P2[7],n*7+3):''
+if(t==='bald')extra+=strands(n,c,160,64,40,70,-.75+Math.PI,.75+Math.PI,0,0,1)
+if(t==='bald'||t==='bald2')extra=strands(n,c,160,64,30,62,2.4,3.9,P2[6]/2,6,n)+strands(n,c,160,64,30,62,-.75,.75,P2[6]/2,6,n+5)
+return`${base}<clipPath id="hc${n}">${clip}</clipPath><g clip-path="url(#hc${n})">${extra}</g>`}
+function beardReal(t,c,n){const base=beardSVG(t,c,n);if(!t)return'';if(t==='qing')return base
+const shapes=base.match(/<path fill="url\(#bd\d\)"[^>]*\/>/g)||[];const clip=shapes.map(x=>x.replace(/fill="[^"]*"/,'')).join('')
+const r=rnd(n+31);let o='';for(let i=0;i<(t==='full'||t==='chin'?320:140);i++){const x=116+r()*88,y=72+r()*66,l=4+r()*9,dx=(x-160)*.08+(r()-.5)*3;o+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}q${(dx/2).toFixed(1)} ${(l/2).toFixed(1)} ${dx.toFixed(1)} ${l.toFixed(1)}" stroke="${sh(c,Math.round((r()-.45)*80))}" stroke-width="${(.6+r()*1.1).toFixed(2)}" opacity=".8"/>`}
+return`${base}<clipPath id="bc${n}">${clip}</clipPath><g clip-path="url(#bc${n})" fill="none" stroke-linecap="round">${o}</g>`}
+
+function figure(n,full=false){
+const p=P[n],c='#'+colors[n],skin=full?p.skin:'#c6d5dc',sx=p.sx||1,sy=p.sy||1,hc=full?p.hair:'#8fa3ae',bc=full?(p.bc||p.hair):'#8fa3ae',cl=full?p.cloth:'#7e94a1',pa=full?p.pants:'#5f7482'
+return `<svg viewBox="${full?'0 0 320 510':'30 0 260 160'}" class="${full&&[0,3,5].includes(n)?'shut':''}">
+<defs><radialGradient id="h${n}" cx=".4" cy=".35" r=".75"><stop stop-color="${sh(skin,30)}"/><stop offset=".55" stop-color="${skin}"/><stop offset="1" stop-color="${sh(skin,-60)}"/></radialGradient>
+${cyl('s'+n,skin)}${cyl('g'+n,cl)}${cyl('l'+n,pa)}
+<radialGradient id="hr${n}" cx=".4" cy=".3" r=".8"><stop stop-color="${sh(hc,45)}"/><stop offset="1" stop-color="${sh(hc,-25)}"/></radialGradient>
+<radialGradient id="bd${n}" cx=".5" cy=".3" r=".8"><stop stop-color="${sh(bc,35)}"/><stop offset="1" stop-color="${sh(bc,-30)}"/></radialGradient>
+<linearGradient id="sc${n}" x2="0" y2="1"><stop stop-color="${full&&n===6?'#c9ad4a':'#d9d3cc'}"/><stop offset=".45" stop-color="${full&&n===6?'#efd36a':'#fbf8f3'}"/></linearGradient><radialGradient id="ir${n}" cx=".5" cy=".6"><stop stop-color="${sh(EY[n].iris,60)}"/><stop offset=".55" stop-color="${EY[n].iris}"/><stop offset="1" stop-color="${sh(EY[n].iris,-50)}"/></radialGradient>
+<linearGradient id="mt${n}"><stop stop-color="#59656f"/><stop offset=".3" stop-color="#dde5ea"/><stop offset=".55" stop-color="#9aa8b2"/><stop offset="1" stop-color="#46525c"/></linearGradient>
+<linearGradient id="bed${n}" x2="0" y2="1"><stop stop-color="#6f8596"/><stop offset="1" stop-color="#3e5162"/></linearGradient>
+<filter id="f${n}" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#04101a" flood-opacity=".55"/></filter></defs>
+${full?(n===4?'<defs><linearGradient id="chr"><stop stop-color="#56636d"/><stop offset=".4" stop-color="#eef3f6"/><stop offset="1" stop-color="#5b6872"/></linearGradient><linearGradient id="fab" x2="0" y2="1"><stop stop-color="#2b3a4c"/><stop offset="1" stop-color="#17212c"/></linearGradient></defs><path d="M94 104H226V96Q226 84 214 84" fill="none"/><rect x="88" y="72" width="10" height="420" rx="5" fill="url(#chr)"/><rect x="222" y="72" width="10" height="420" rx="5" fill="url(#chr)"/><rect x="84" y="60" width="18" height="24" rx="7" fill="#111"/><rect x="218" y="60" width="18" height="24" rx="7" fill="#111"/><path d="M96 92Q160 80 224 92V262Q160 272 96 262Z" fill="url(#fab)"/><path d="M96 130Q160 120 224 130M96 170Q160 160 224 170M96 210Q160 200 224 210" stroke="#0b1118" stroke-width="1.5" fill="none" opacity=".6"/><g><ellipse cx="54" cy="330" rx="30" ry="118" fill="none" stroke="#151b21" stroke-width="12"/><ellipse cx="54" cy="330" rx="23" ry="108" fill="none" stroke="url(#chr)" stroke-width="3"/><path d="M54 330L76.0 330.0" stroke="#9fb2bf" stroke-width="1.2"/><path d="M54 330L73.1 382.9" stroke="#9fb2bf" stroke-width="1.2"/><path d="M54 330L65.0 421.7" stroke="#9fb2bf" stroke-width="1.2"/><path d="M54 330L54.0 436.0" stroke="#9fb2bf" stroke-width="1.2"/><path d="M54 330L43.0 421.9" stroke="#9fb2bf" stroke-width="1.2"/><path d="M54 330L35.0 383.3" stroke="#9fb2bf" stroke-width="1.2"/><path d="M54 330L32.0 330.4" stroke="#9fb2bf" stroke-width="1.2"/><path d="M54 330L34.9 277.4" stroke="#9fb2bf" stroke-width="1.2"/><path d="M54 330L42.9 238.5" stroke="#9fb2bf" stroke-width="1.2"/><path d="M54 330L53.9 224.0" stroke="#9fb2bf" stroke-width="1.2"/><path d="M54 330L64.9 237.9" stroke="#9fb2bf" stroke-width="1.2"/><path d="M54 330L73.0 276.4" stroke="#9fb2bf" stroke-width="1.2"/><ellipse cx="54" cy="330" rx="6" ry="12" fill="url(#chr)"/><ellipse cx="42" cy="330" rx="26" ry="112" fill="none" stroke="#c7d3db" stroke-width="2" opacity=".8"/></g><g><ellipse cx="266" cy="330" rx="30" ry="118" fill="none" stroke="#151b21" stroke-width="12"/><ellipse cx="266" cy="330" rx="23" ry="108" fill="none" stroke="url(#chr)" stroke-width="3"/><path d="M266 330L288.0 330.0" stroke="#9fb2bf" stroke-width="1.2"/><path d="M266 330L285.1 382.9" stroke="#9fb2bf" stroke-width="1.2"/><path d="M266 330L277.0 421.7" stroke="#9fb2bf" stroke-width="1.2"/><path d="M266 330L266.0 436.0" stroke="#9fb2bf" stroke-width="1.2"/><path d="M266 330L255.0 421.9" stroke="#9fb2bf" stroke-width="1.2"/><path d="M266 330L247.0 383.3" stroke="#9fb2bf" stroke-width="1.2"/><path d="M266 330L244.0 330.4" stroke="#9fb2bf" stroke-width="1.2"/><path d="M266 330L246.9 277.4" stroke="#9fb2bf" stroke-width="1.2"/><path d="M266 330L254.9 238.5" stroke="#9fb2bf" stroke-width="1.2"/><path d="M266 330L265.9 224.0" stroke="#9fb2bf" stroke-width="1.2"/><path d="M266 330L276.9 237.9" stroke="#9fb2bf" stroke-width="1.2"/><path d="M266 330L285.0 276.4" stroke="#9fb2bf" stroke-width="1.2"/><ellipse cx="266" cy="330" rx="6" ry="12" fill="url(#chr)"/><ellipse cx="278" cy="330" rx="26" ry="112" fill="none" stroke="#c7d3db" stroke-width="2" opacity=".8"/></g><rect x="72" y="236" width="40" height="12" rx="6" fill="#1a1f24"/><rect x="208" y="236" width="40" height="12" rx="6" fill="#1a1f24"/><path d="M104 470L112 488M216 470L208 488" stroke="url(#chr)" stroke-width="6"/><rect x="100" y="484" width="120" height="9" rx="3" fill="url(#chr)"/><ellipse cx="108" cy="500" rx="7" ry="9" fill="#151b21"/><ellipse cx="212" cy="500" rx="7" ry="9" fill="#151b21"/>':'<rect x="51" y="5" width="218" height="500" rx="45" fill="url(#bed'+n+')" stroke="#8199a7" stroke-width="5"/><rect x="67" y="12" width="186" height="122" rx="26" fill="#c3d0d8"/><ellipse cx="160" cy="70" rx="80" ry="44" fill="#9fb0bb" opacity=".6"/>'):''}
+<g filter="url(#f${n})">
+${[0,1].map(k=>`<g transform="${k?'translate(320 0) scale(-1 1)':''}"><g id="leg${n}${k}"><path d="M111 268C107 330 111 384 116 444Q135 452 154 444C158 384 161 330 159 268Z" fill="url(#l${n})"/><path d="M121 360q14 7 30 0M118 300q8 18 4 40M150 410q-6 14-2 30" stroke="#00000030" stroke-width="2" fill="none"/>${full&&n===2&&!k?'<ellipse cx="134" cy="330" rx="18" ry="24" fill="#8f1f24" opacity=".85"/>':''}<path d="M111 446C107 468 109 486 121 491Q140 496 156 487C161 472 159 456 156 444Q134 438 111 446Z" fill="${full&&n===3&&k?'#2b1d26':full&&n===2?'#4a3a2c':'#141a20'}"/>${full&&n===3&&k?'<path d="M110 458H158M110 470H158" stroke="#e6e1d6" stroke-width="5"/>':''}</g></g>`).join('')}
+<path fill="url(#g${n})" d="M134 108C118 112 98 116 87 124C72 134 66 156 63 179Q84 185 106 186C107 222 102 252 104 284Q160 ${p.belly&&full?312:297} 216 284C218 252 213 222 214 186Q236 185 257 179C254 156 248 134 233 124C222 116 202 112 186 108L160 138Z"/><path d="M118 236q12 22 4 44M202 236q-12 22-4 44M96 150q8 10 6 28M224 150q-8 10-6 28" stroke="#00000033" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+${p.belly&&full?`<ellipse cx="160" cy="236" rx="62" ry="50" fill="url(#g${n})"/>`:''}
+${full?topSVG(p,n):`<path d="M130 111L160 143L190 111" fill="none" stroke="white" opacity=".45" stroke-width="3"/>`}
+${full&&p.cape?`<path d="M88 120Q64 128 54 200L58 270Q80 236 96 186L134 110Z M232 120Q256 128 266 200L262 270Q240 236 224 186L186 110Z" fill="#1d2c4a"/>`:''}
+${full&&n===1?'<path fill="#8f1f27" d="M203 117l29 9 -7 41 -9 -19 -11 8Z"/>':''}
+${[0,1].map(k=>`<g transform="${k?'translate(320 0) scale(-1 1)':''}"><g class="arm" style="transform-origin:91px 145px"><path d="M77 141C71 162 73 192 77 215Q91 223 105 215C109 192 111 162 105 138Q91 130 77 141Z" fill="url(#g${n})"/><path d="M80 194q11 5 23 0M79 176q6 3 10 2" stroke="#00000035" stroke-width="1.8" fill="none" stroke-linecap="round"/><g class="arm fore" style="transform-origin:91px 204px"><path d="M78 204C76 230 78 254 80 272Q91 279 102 272C104 254 106 230 104 204Q91 197 78 204Z" fill="url(#g${n})"/><path d="M80 238q10 5 22 -1" stroke="#00000030" stroke-width="1.6" fill="none"/><ellipse cx="91" cy="206" rx="13" ry="10" fill="url(#g${n})"/><path d="M79 265Q91 271 103 265L103 274Q91 280 79 274Z" fill="${full&&P[n].top==="qing"?"#c9a54a":"#00000030"}"/><g class="hand" fill="url(#s${n})"><g class="hf"><path d="M80 272C76 284 77 298 80 307C83 315 87 317 91 317C96 317 100 315 103 307C106 297 106 284 102 272Z"/><path d="M101 280C110 283 113 293 106 300C104 294 102 288 100 285Z"/><path d="M86 301v12M91 303v13M96 301v12" stroke="#00000030" stroke-width="1.3" fill="none"/></g><g class="hx"><path d="M79 270C75 280 77 293 83 297Q91 301 99 297C106 293 107 280 103 270Z"/><path d="M83 288q8 4 16 0M84 293q7 3 14 0" stroke="#00000035" stroke-width="1.3" fill="none"/></g></g></g></g></g>`).join('')}
+<path d="M140 84C139 100 138 112 135 122Q160 132 185 122C182 112 181 100 180 84Z" fill="url(#s${n})"/>
+<g transform="translate(160 64) scale(${sx} ${sy}) translate(-160 -64)">
+<ellipse cx="118" cy="68" rx="8" ry="13" fill="url(#h${n})"/><ellipse cx="202" cy="68" rx="8" ry="13" fill="url(#h${n})"/>
+<path fill="url(#h${n})" d="M119 60Q118 16 160 16T201 60L195 88Q176 113 160 112T125 88Z"/>
+${full&&[3,5].includes(n)?'<ellipse cx="138" cy="80" rx="10" ry="6" fill="#e0574a" opacity=".35"/><ellipse cx="182" cy="80" rx="10" ry="6" fill="#e0574a" opacity=".35"/>':''}
+<path d="M160 58Q156 72 152 78Q158 82 166 79" fill="none" stroke="${sh(skin,-70)}" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="158" cy="70" rx="3" ry="7" fill="#fff" opacity=".18"/>
+<path d="M150 93Q160 96 170 93" stroke="${sh(skin,-80)}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+${eyeSVG(n,full,skin,hc)}
+<path class="closed" d="M134 62q9 6 18 0M168 62q9 6 18 0" stroke="${sh(skin,-90)}" stroke-width="3" fill="none"/>
+
+${full?beardReal(p.beard,bc,n):''}
+${hairReal(p.hairT,hc,n,full)}
+${full&&(p.hairT==='bald'||p.hairT==='bald2')?'<ellipse cx="148" cy="30" rx="16" ry="8" fill="#fff" opacity=".28"/>':''}
+${full&&p.glass==='round'?'<g fill="#ffffff22" stroke="#1d1d1d" stroke-width="2.5"><circle cx="143" cy="62" r="11"/><circle cx="177" cy="62" r="11"/></g><path d="M154 61Q160 57 166 61M132 60L119 57M188 60L201 57" stroke="#1d1d1d" stroke-width="2.5" fill="none"/>':''}
+${full&&p.glass==='pince'?'<g fill="#ffffff22" stroke="#2b2b2b" stroke-width="2"><ellipse cx="143" cy="63" rx="10" ry="8"/><ellipse cx="177" cy="63" rx="10" ry="8"/></g><path d="M153 62Q160 58 167 62" stroke="#2b2b2b" stroke-width="2" fill="none"/>':''}
+${full&&n===0?'<path d="M114 44Q160 30 206 40" stroke="#f3f3f0" stroke-width="15" fill="none"/><circle cx="124" cy="42" r="7" fill="#a63c3c"/>':''}
+</g></g>
+${full?'<path fill="transparent" onclick="act(6)" d="M134 109L87 122Q72 126 67 155H120L134 129Z M186 109L233 122Q248 126 253 155H200L186 129Z"/>':''}
+</svg>`}
+
+const $=s=>document.querySelector(s)
+function stop(){if(rec){let r=rec;rec=null;r.abort();$('.mic').textContent='🎙 點一下說話';$('aside').textContent='已停止聆聽。'}}
+function render(){
+stop();clearTimeout(timer);awake=false;scrollTo(0,0)
+i=location.hash.length===2?letters.indexOf(location.hash[1]):-1
+if(i<0){$('#app').innerHTML=`<label>EMERGENCY ROOM　/　01</label><h1>選擇病人</h1><p>選擇一位病人，開始觀察與互動。</p><div class="grid">${colors.map((c,n)=>`<button class="card" onclick="location.hash='${letters[n]}'"><div class="scan" style="--t:#${c}99"><img class="thumb" alt="" src="thumbs/${letters[n]}.jpg"></div><footer>病人 ${letters[n]}<span>→</span></footer></button>`).join('')}</div>`;return}
+$('#app').innerHTML=`<div class="row"><h1>病人 ${letters[i]}</h1><button onclick="location.hash=''">← 返回選人</button></div><div class="exam"><div class="scan stage">${figure(i,true)}${M3D[i]?`<canvas class="c3"></canvas><svg class="tap" viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="gl" x1="0" x2="1"><stop stop-color="#5aa9e6"/><stop offset=".55" stop-color="#8fd0ff"/><stop offset="1" stop-color="#3c86c4"/></linearGradient></defs><path fill="url(#gl)" stroke="#2a6a9e" stroke-width="3" d="M38 140c-8-18-22-34-28-52-4-10 6-16 14-8l14 16V30c0-8 12-8 12 0v40V18c0-8 12-8 12 0v52V24c0-8 12-8 12 0v48V36c0-8 12-8 12 0v56c0 22-6 36-14 48z"/><path d="M44 120h50" stroke="#2a6a9e" stroke-width="3" opacity=".5"/><path d="M50 12q6-4 10 0M74 18q6-4 10 0" stroke="#fff" stroke-width="3" opacity=".5" fill="none"/></svg><button class="viewbtn" type="button">🔒 視角已固定</button><p class="hint3">點肩膀＝按壓</p>`:""}</div><div class="panel"><div class="reply" aria-live="polite"><label></label><article></article></div><button class="mic" onclick="listen()">🎙 點一下說話</button><aside>點一下麥克風，再對病人說話。</aside><div class="controls" ${developer?"":"hidden"}>${actions.map((a,j)=>j===2||j===6||(j===8&&i!==4)?'':`<button onclick="act(${j})">${a}</button>`).join('')}<button class="mutebtn2" onclick="toggleMute()">${window._mute?'🔇 背景音已關（關主）':'🔊 關掉背景音（關主）'}</button></div></div></div>`
+if(M3D[i]){$('.stage').classList.add('has3d');window.load3d?window.load3d(M3D[i],i):window._pend=[M3D[i],i]}else window.drop3d?.()
+act(0)}
+function act(a){
+stop();clearTimeout(timer)
+if(!a)awake=false
+if(i===5&&a===1)awake=true
+const svg=$('.stage svg'),able=i!==0&&i!==3
+svg.classList.toggle('shut',i===0||i===3&&a!==1||i===5&&!awake)
+if(i===3&&a===1)timer=setTimeout(()=>svg.classList.add('shut'),2200)
+$('.reply label').textContent=actions[a]+'　/　病人 '+letters[i]
+$('article').textContent=a===8?'「年輕人，我的腿已經很多年站不起來了。」':a===7?(able?'把手舉了起來。':rows[i][5]):rows[i][a]||'（病人正確說出自己的名字）'
+document.querySelectorAll('.controls button').forEach(b=>b.classList.toggle('active',b.textContent===actions[a]))
+const arm=$('.arm'),fore=$('.fore'),push=a===6&&[1,2,3].includes(i),rigid=a===6&&!i
+arm.style.transform='rotate('+(a===7&&able?60:push?-18:0)+'deg)'
+fore.style.transform='rotate('+(a===7&&able?113:push?-122:a===5&&able?-46:0)+'deg)'
+svg.querySelectorAll('.hand').forEach(h=>{h.classList.toggle('fist',a===5&&able);h.setAttribute('transform',rigid?'rotate(-34 91 268)':'')})
+clearTimeout(window._sv);if(push)window._sv=setTimeout(()=>{arm.style.transform='';fore.style.transform=''},1800)
+if(!i)for(let j=0;j<2;j++)$('#leg0'+j).setAttribute('transform',rigid?'':'rotate(4 134 280)')
+;const full=$('article').textContent;window.pose3d?.(a,full,able);if(!(VOICE[i]||[]).includes(a))typeOut(full,[...full].length*(/「/.test(full)?110:45));else $('article').textContent='';playVoice(a,full)}
+let tw=0;function typeOut(txt,ms){clearInterval(tw);const el=$('article'),ch=[...txt],n=ch.length;let k=0;el.textContent='';const step=Math.max(25,ms/n);tw=setInterval(()=>{k++;el.textContent=ch.slice(0,k).join('');if(k>=n)clearInterval(tw)},step)}
+let vo;function playVoice(a,full){try{vo?.pause()}catch{};vo=null;if(!(VOICE[i]||[]).includes(a))return;const v=vo=new Audio('voice/'+letters[i]+a+'.mp3');let started=false;const go=ms=>{if(started||vo!==v)return;started=true;typeOut(full||'',ms)};v.onloadedmetadata=()=>{window.talkFor?.(v.duration*1000);go(v.duration*1000)};setTimeout(()=>go([...(full||'')].length*110),900);v.play().catch(()=>go([...(full||'')].length*110))}
+function match(q){
+return [/觀察/,/呼喚|先生|醒|眼|聽|你好|哈囉|在嗎/,null,/哪裡|哪裏|哪兒|什麼地方|地點|在哪/,/時間|時候|幾點|幾月|幾年|幾號|哪一天|星期|季節|現在是/,/握|抓|捏/,null,/舉|抬手|抬起/,/站/].reduce((v,r,k)=>r?.test(q)&&!(k===4&&v===3)&&!(k===8&&i!==4)?k:v,-1)}
+let dict=null;window.claude?.use?.('dictation').then(d=>{dict=d;if(d){dictSetup()}}).catch(()=>{})
+function listen(){
+if(dict)return listenDict()
+const R=window.SpeechRecognition||window.webkitSpeechRecognition,msg=$('aside'),btn=$('.mic')
+if(rec){stop();btn.textContent='🎙 點一下說話';msg.textContent='已停止聆聽。';return}
+if(!R){msg.textContent='瀏覽器不支援語音，請改用支援語音辨識的瀏覽器。';return}
+const r=rec=new R();r.lang='zh-TW';btn.textContent='正在聆聽・點一下停止';msg.textContent='請說話…'
+function done(){rec=null;btn.textContent='🎙 點一下說話'}
+r.onresult=e=>{if(rec!==r)return;done();let q=e.results[0][0].transcript,k=match(q.replace(/\s/g,''));msg.textContent='聽到「'+q+'」'+(k<0?'，請換個說法。':'');if(k>=0)act(k)}
+r.onerror=e=>{if(rec===r){done();msg.textContent='語音辨識失敗，請確認麥克風權限與網路。'}}
+r.onend=()=>{if(rec===r){done();msg.textContent='沒聽清楚，請再試一次。'}}
+try{r.start()}catch{r.onerror()}}
+let dOn=false
+function listenDict(){
+const msg=$('aside'),btn=$('.mic')
+if(dOn){dict.stop().catch(()=>{});return}
+dOn=true;btn.textContent='正在聆聽・點一下停止';msg.textContent='請說話…'
+dict.start().catch(e=>{dOn=false;btn.textContent='🎙 點一下說話';msg.textContent=e&&e.message==='not_granted'?'沒有麥克風權限。':'語音無法啟動，請再點一次。'})}
+function dictSetup(){dict.onPartial(({text})=>{if(dOn)$('aside').textContent='「'+text+'」'})
+dict.onFinal(({text})=>{const k=match(text.replace(/\s/g,''));$('aside').textContent='聽到「'+text+'」'+(k<0?'，請換個說法。':'');if(k>=0){dict.stop().catch(()=>{});act(k)}})
+dict.onState(({state})=>{if(state==='idle'){dOn=false;const b=$('.mic');if(b)b.textContent='🎙 點一下說話'}})}
+let developer=false
+const gate=$('dialog'),pin=$('#pin')
+function toggleDev(){
+ if(gate.open)return
+ stop()
+ if(developer){
+   developer=false
+   if($('.controls'))$('.controls').hidden=true
+   return
+ }
+ pin.value=''
+ $('dialog p').textContent=''
+ gate.showModal()
+}
+window.addEventListener('keydown',e=>{
+ if(!e.ctrlKey||!e.shiftKey||e.code!=='KeyA')return
+ e.preventDefault()
+ if(!e.repeat)toggleDev()
+})
+{const logo=$('nav b');let taps=[]
+logo.style.cssText='user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer'
+logo.addEventListener('click',()=>{const t=Date.now();taps=taps.filter(x=>t-x<2500);taps.push(t);if(taps.length>=5){taps=[];toggleDev()}})}
+$('form').onsubmit=async e=>{
+ e.preventDefault()
+ const value=pin.value
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value))
+ if(!gate.open||pin.value!==value)return
+ if(Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')!=='11c30e7ff2024b9ce5cc24c75ff16fb392b3d26c5e35079066f9bc4a97e5e2b7'){
+   $('dialog p').textContent='密碼錯誤，請重新輸入。'
+   pin.select()
+   return
+ }
+ developer=true
+ if($('.controls'))$('.controls').hidden=false
+ gate.close()
+}
+gate.onclose=()=>{pin.value=''}
+window.onhashchange=render;render()
+</script>
+<script type="module">
+import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+let R,S,C,O,M,B={},rest={},tgt={},mesh,raf,J,lids,chair,pid=-1,talkUntil=0,nodUntil=0,hold=0,tau=110
+const V=(x,y,z)=>new THREE.Vector3(x,y,z).normalize(),E=(x,y,z)=>new THREE.Quaternion().setFromEuler(new THREE.Euler(x,y,z))
+const CH={Hips:'Spine',Spine:'Spine01',Spine01:'Spine02',Spine02:'neck',neck:'Head',RightArm:'RightForeArm',RightForeArm:'RightHand',LeftArm:'LeftForeArm',LeftForeArm:'LeftHand',RightUpLeg:'RightLeg',RightLeg:'RightFoot',LeftUpLeg:'LeftLeg',LeftLeg:'LeftFoot'}
+const STAND={RightArm:V(-.12,-1,.12),RightForeArm:V(-.04,-1,.22),LeftArm:V(.12,-1,.12),LeftForeArm:V(.04,-1,.22)}
+const SIT={RightArm:V(-.18,-1,.25),RightForeArm:V(-.1,-.25,1),LeftArm:V(.18,-1,.25),LeftForeArm:V(.1,-.25,1),RightUpLeg:V(-.06,-.02,1),RightLeg:V(0,-1,.22),LeftUpLeg:V(.06,-.02,1),LeftLeg:V(0,-1,.22)}
+const PUSH={reach:{Left:['neck','RightArm',.82,[0,.02,.09],[.5,-1,.5]]},rot:{Head:[0,-.12,0],Spine02:[0,-.14,0]}}
+const POSE={grip:{arms:{RightArm:V(-.05,-.45,1),RightForeArm:V(.05,-.15,1)}},raise1:{arms:{RightArm:V(-.75,.1,.45),RightForeArm:V(.3,.95,.05)},rot:{Spine01:[0,0,.03]}},raise:{arms:{RightArm:V(-.38,-.32,.85),RightForeArm:V(-.12,.78,.62)},rot:{Spine01:[0,0,.05],Spine02:[0,0,.05]}},push:PUSH,push2:{arms:{LeftArm:V(.4,-.4,.82)},after:{LeftForeArm:V(.75,-.05,.65)},afterRoll:{LeftForeArm:-.6,LeftHand:.4},rot:{Head:[0,-.18,0],Spine02:[0,.12,0],Spine01:[-.05,.08,0]}},
+ rigid:{arms:{RightArm:V(-.14,-1,-.12),RightForeArm:V(-.05,-1,-.25),LeftArm:V(.14,-1,-.12),LeftForeArm:V(.05,-1,-.25)},roll:{RightArm:2,LeftArm:-2},rot:{Head:[-.3,0,0],Spine02:[-.08,0,0]}}}
+function aim(b,dir,world){const c=B[CH[b]],bo=B[b];if(!c||!bo)return;bo.updateWorldMatrix(true,true);const bp=bo.getWorldPosition(new THREE.Vector3()),cp=c.getWorldPosition(new THREE.Vector3());const q=new THREE.Quaternion().setFromUnitVectors(cp.sub(bp).normalize(),world?dir.clone().normalize():dir.clone().applyQuaternion(M.quaternion));setWorld(bo,q)}
+const wp=n=>{B[n].updateWorldMatrix(true,false);return B[n].getWorldPosition(new THREE.Vector3())},mv=(x,y,z)=>new THREE.Vector3(x,y,z).applyQuaternion(M.quaternion)
+function reach(sd,T,pole){const S=wp(sd+'Arm'),L1=S.distanceTo(wp(sd+'ForeArm')),L2=wp(sd+'ForeArm').distanceTo(wp(sd+'Hand'));let d=Math.min(S.distanceTo(T),L1+L2-.002);const dir=T.clone().sub(S).normalize(),a=(L1*L1-L2*L2+d*d)/(2*d),h=Math.sqrt(Math.max(0,L1*L1-a*a)),pp=pole.clone().sub(dir.clone().multiplyScalar(pole.dot(dir))).normalize(),El=S.clone().add(dir.clone().multiplyScalar(a)).add(pp.multiplyScalar(h));aim(sd+'Arm',El.clone().sub(S),1);aim(sd+'ForeArm',T.clone().sub(wp(sd+'ForeArm')),1)}
+function setWorld(bo,q){const w=bo.getWorldQuaternion(new THREE.Quaternion()),pw=bo.parent.getWorldQuaternion(new THREE.Quaternion());bo.quaternion.copy(pw.invert().multiply(q.multiply(w)))}
+function roll(b,ang){const c=B[CH[b]],bo=B[b];if(!c||!bo)return;bo.updateWorldMatrix(true,true);const ax=c.getWorldPosition(new THREE.Vector3()).sub(bo.getWorldPosition(new THREE.Vector3())).normalize();setWorld(bo,new THREE.Quaternion().setFromAxisAngle(ax,ang))}
+function setPose(name){const cfg=window.P3D[pid]||{},base={...(cfg.straight?{Spine:V(0,1,-.04),Spine01:V(0,1,-.06),Spine02:V(0,1,-.06),neck:V(0,1,.05)}:{}),...(cfg.seated||cfg.bed==='sit'?SIT:STAND),...(cfg.bed==='lie'?{RightUpLeg:V(-.07,-1,cfg.legZ??-.02),RightLeg:V(-.03,-1,(cfg.legZ??-.02)/2),LeftUpLeg:V(.07,-1,cfg.legZ??-.02),LeftLeg:V(.03,-1,(cfg.legZ??-.02)/2)}:{}),...(cfg.idle?.arms||{})},pp=(cfg.poses||{})[name]||POSE[name]||(name==='rest'?{rot:cfg.idle?.rot}:{}),save={};for(const k in B){save[k]=B[k].quaternion.clone();B[k].quaternion.copy(rest[k])}
+for(const[k,v]of Object.entries({...(name!=='rest'?{}:{}),...(pp.rot||(name==='rest'?{}:cfg.idle?.keepRot?cfg.idle.rot:{})||{})}))if(B[k])B[k].quaternion.multiply(E(...v));const dirs={...base,...(pp.arms||{})};for(const k in dirs)if(!dirs[k].isVector3)dirs[k]=new THREE.Vector3(dirs[k].x,dirs[k].y,dirs[k].z);for(const k of['Spine','Spine01','Spine02','neck','RightUpLeg','RightLeg','LeftUpLeg','LeftLeg','RightArm','RightForeArm','LeftArm','LeftForeArm'])if(dirs[k])aim(k,dirs[k])
+for(const[sd,r]of Object.entries((name==='rest'||pp.keepReach)&&cfg.idle?.reach||{})){if(pp.arms&&(pp.arms[sd+'Arm']))continue;let T=wp(r[0]).lerp(wp(r[1]),r[2]).add(mv(...r[3]));if(r[5]&&mesh){if(!r._c){M.updateMatrixWorld(true);mesh.skeleton.update();const f=mv(0,0,1),h=new THREE.Raycaster(T.clone().add(f.clone().multiplyScalar(1)),f.clone().negate()).intersectObject(mesh,true)[0];r._c=B.Spine.worldToLocal((h?h.point:T).clone().add(f.multiplyScalar(r[6]??.01)));window._hit=!!h}B.Spine.updateWorldMatrix(true,false);T=B.Spine.localToWorld(r._c.clone())}reach(sd,T,mv(...r[4]))}
+for(const[sd,r]of Object.entries(pp.reach||{}))reach(sd,wp(r[0]).lerp(wp(r[1]),r[2]).add(mv(...r[3])),mv(...r[4]));for(const[k,v]of Object.entries(pp.preRoll||{}))roll(k,window._pr??v);for(const[k,v]of Object.entries(pp.after||{}))aim(k,new THREE.Vector3(v.x,v.y,v.z));for(const[k,v]of Object.entries(pp.afterRoll||{})){if(k.endsWith('Hand')){const h=B[k],f=B[k.replace('Hand','ForeArm')];if(h&&f){h.updateWorldMatrix(true,true);const ax=h.getWorldPosition(new THREE.Vector3()).sub(f.getWorldPosition(new THREE.Vector3())).normalize();setWorld(h,new THREE.Quaternion().setFromAxisAngle(ax,window._hr2??v))}}else roll(k,window._ar??v)}if(name==='rest')for(const[k,v]of Object.entries(cfg.idle?.roll||{}))roll(k,v);
+for(const[k,v]of Object.entries(pp.roll||{}))roll(k,v);if(name==='raise'||name==='raise1'){roll('RightArm',window._rr??(cfg.raiseRoll??.9));if(dirs.RightForeArm)aim('RightForeArm',dirs.RightForeArm);roll('RightForeArm',window._fr??(cfg.raiseFore??.2))}
+if(window._paper){window._paper.visible=false;window._paperWait=name==='rest'}
+tgt={};for(const k in B){tgt[k]=B[k].quaternion.clone();B[k].quaternion.copy(save[k])}}
+window.showTap=(x,y)=>{const t=document.querySelector('.tap');if(!t)return;t.style.setProperty('--x',x+'px');t.style.setProperty('--y',y+'px');t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}
+function tapBone(n){const cv=document.querySelector('.c3');if(!cv||!B[n])return;let q=wp(n);if(n==='RightArm'&&B.neck)q=q.lerp(wp('neck'),.22).add(new THREE.Vector3(0,.02,0));const p=q.project(C);showTap((p.x+1)/2*cv.clientWidth,(1-p.y)/2*cv.clientHeight)}
+window.talkFor=ms=>{talkUntil=performance.now()+ms}
+window.pose3d=(a,text,able)=>{if(mesh&&(a===6||a===5)&&!(performance.now()-(window._tapped||0)<400))tapBone(a===6?'RightArm':'RightHand');window._q=[a,text,able];if(!mesh)return;const cfg=window.P3D[pid]||{},now=performance.now();clearTimeout(hold)
+let name='rest';if(a===5&&able)name='grip';if(a===7&&able)name='raise';if(a===6)name=cfg.pain||'push'
+clearTimeout(window._r1);if(name==='push'&&!(cfg.poses||{}).push){tau=170;setPose('push');window._r1=setTimeout(()=>{tau=300;setPose('push2')},520)}else{tau=name==='raise'?560:name==='grip'?300:a===6?160:220;setPose(name)}if(a===6||a===5&&able||name==='raise')hold=setTimeout(()=>settle(cfg),window._hold||(a===6?2700:name==='raise'?3800:2600))
+const speaks=/「/.test(text||'')||a===2&&text&&text.startsWith('（病人正確');if(speaks)talkUntil=now+Math.min(4200,900+(text||'').length*110);else talkUntil=0
+if(a===1&&cfg.nod!==false&&speaks)nodUntil=now+1100}
+function settle(cfg){tau=650;setPose('rest');const lie=cfg.bed==='lie';if(tgt.Head)tgt.Head.multiply(E(lie?.12:.16,0,lie?0:.05));if(!lie&&tgt.Spine02)tgt.Spine02.multiply(E(.07,0,0));if(!lie&&tgt.Spine01)tgt.Spine01.multiply(E(.04,0,0));hold=setTimeout(()=>{tau=1100;setPose('rest')},1300)}
+let ambA=null,ambT=0,ambC=null;function ambStart(hr){ambStop();if(window._mute)return;try{ambA=new Audio('voice/amb.mp3');ambA.loop=true;ambA.volume=.28;ambA.play().catch(()=>{})}catch{};try{ambC=ambC||new (window.AudioContext||window.webkitAudioContext)();ambC.resume?.();const beep=()=>{const o=ambC.createOscillator(),g=ambC.createGain(),t=ambC.currentTime;o.type='square';o.frequency.value=1450;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.004);g.gain.setValueAtTime(.05,t+.07);g.gain.exponentialRampToValueAtTime(.0005,t+.1);o.connect(g).connect(ambC.destination);o.start(t);o.stop(t+.11)};beep();ambT=setInterval(beep,60000/(hr||75))}catch{}}
+function ambStop(){try{ambA?.pause()}catch{};ambA=null;clearInterval(ambT);ambT=0}
+window.toggleMute=()=>{window._mute=!window._mute;const b=document.querySelector('.mutebtn');for(const b of document.querySelectorAll('.mutebtn2'))b.textContent=window._mute?'🔇 背景音已關（關主）':'🔊 關掉背景音（關主）';window._mute?ambStop():ambStart((window.P3D[pid]||{}).hr)}
+window.drop3d=()=>{ambStop();cancelAnimationFrame(raf);R?.dispose();R=null;mesh=null;pid=-1}
+function addJaw(){const sk=mesh.skeleton,bi=n=>sk.bones.indexOf(B[n]),hb=bi('Head'),hf=bi('headfront');if(hb<0)return null
+const Mh=sk.boneInverses[hb].clone().invert(),hp=new THREE.Vector3().setFromMatrixPosition(Mh)
+const pos=mesh.geometry.attributes.position,si=mesh.geometry.attributes.skinIndex,sw=mesh.geometry.attributes.skinWeight,v=new THREE.Vector3()
+let mn=new THREE.Vector3(1e9,1e9,1e9),mx=mn.clone().multiplyScalar(-1);const hv=[]
+for(let k=0;k<pos.count;k++){let w=0;for(let j=0;j<4;j++){const s=si.getComponent(k,j);if(s===hb||s===hf)w+=sw.getComponent(k,j)}if(w>.9){v.fromBufferAttribute(pos,k);mn.min(v);mx.max(v);hv.push(k)}}
+const Hh=mx.y-hp.y,mouthY=hp.y+((window.P3D[pid]||{}).mouth??.125*Hh),zc=(mn.z+mx.z)/2,zf=mx.z,pivot=new THREE.Vector3((mn.x+mx.x)/2,hp.y+.27*Hh,zc)
+const jaw=new THREE.Bone();jaw.position.copy(pivot.clone().applyMatrix4(Mh.clone().invert()));B.Head.add(jaw)
+const Mj=Mh.clone().multiply(new THREE.Matrix4().makeTranslation(jaw.position.x,jaw.position.y,jaw.position.z)),bones=[...sk.bones,jaw],inv=[...sk.boneInverses,Mj.clone().invert()],jb=bones.length-1
+for(const k of hv){v.fromBufferAttribute(pos,k);const w=THREE.MathUtils.clamp((mouthY-v.y)/(.05*Hh),0,1)*THREE.MathUtils.clamp((v.z-zc)/(.45*(zf-zc)),0,1);if(w<=0)continue
+const I=[0,1,2,3].map(j=>si.getComponent(k,j)),W=[0,1,2,3].map(j=>sw.getComponent(k,j));let m=0,X=0;for(let j=1;j<4;j++){if(W[j]<W[m])m=j;if(W[j]>W[X])X=j}if(m===X)m=(X+1)%4;W[X]+=W[m];for(let j=0;j<4;j++)W[j]*=1-w;I[m]=jb;W[m]=w;si.setXYZW(k,...I);sw.setXYZW(k,...W)}
+si.needsUpdate=sw.needsUpdate=true;mesh.bind(new THREE.Skeleton(bones,inv),mesh.bindMatrix)
+const axis=new THREE.Vector3(1,0,0).applyQuaternion(new THREE.Quaternion().setFromRotationMatrix(Mj).invert()).normalize()
+return{jaw,axis,Hh,hp,mn,mx,zf,mouthY,cx:pivot.x}}
+function unskin(thr,low){const sk=mesh.skeleton,bi=n=>sk.bones.indexOf(B[n]),bp=n=>new THREE.Vector3().setFromMatrixPosition(sk.boneInverses[bi(n)].clone().invert()),sp=low?bi('Hips'):bi('Spine02'),hipY=bp('Hips').y;if(sp<0)return
+const segs=[['RightArm','RightForeArm'],['RightForeArm','RightHand'],['LeftArm','LeftForeArm'],['LeftForeArm','LeftHand']].map(([a,b])=>[new THREE.Line3(bp(a),bp(b)),bi(a),bi(b)]),armIdx=new Set(segs.flatMap(x=>[x[1],x[2]]).concat([bi('RightHand'),bi('LeftHand')]))
+for(const sd of['Right','Left']){const h=bp(sd+'Hand'),f=bp(sd+'ForeArm');segs.push([new THREE.Line3(h,h.clone().add(h.clone().sub(f).normalize().multiplyScalar(.22))),bi(sd+'Hand'),bi(sd+'Hand')])}
+const pos=mesh.geometry.attributes.position,si=mesh.geometry.attributes.skinIndex,sw=mesh.geometry.attributes.skinWeight,v=new THREE.Vector3(),c=new THREE.Vector3()
+for(let k=0;k<pos.count;k++){let has=false;for(let j=0;j<4;j++)if(armIdx.has(si.getComponent(k,j))&&sw.getComponent(k,j)>0)has=true;if(!has)continue;v.fromBufferAttribute(pos,k);if(low){if(v.y>hipY+.06)continue;let dh=1e9;for(const sg of segs.slice(4)){sg[0].closestPointToPoint(v,true,c);dh=Math.min(dh,c.distanceTo(v))}if(dh<.12)continue}let d=1e9;for(const[l]of segs){l.closestPointToPoint(v,true,c);d=Math.min(d,c.distanceTo(v))}if(d<thr)continue
+for(let j=0;j<4;j++)if(armIdx.has(si.getComponent(k,j)))si.setComponent(k,j,sp)}si.needsUpdate=true}
+function surf(x,y,zf){const ray=new THREE.Raycaster(new THREE.Vector3(x,y,zf+1),new THREE.Vector3(0,0,-1));return ray.intersectObject(mesh,true)[0]}
+function skinAt(h){try{const img=mesh.material.map.image,cv=document.createElement('canvas');cv.width=img.width;cv.height=img.height;const g=cv.getContext('2d');g.drawImage(img,0,0);const u=h.uv,d=g.getImageData(Math.floor(u.x*img.width),Math.floor((mesh.material.map.flipY?1-u.y:u.y)*img.height),1,1).data;return new THREE.Color(`rgb(${d[0]},${d[1]},${d[2]})`)}catch{return new THREE.Color(0xd9b49a)}}
+function attach(){S.updateMatrixWorld(true);const s=B.Head.getWorldScale(new THREE.Vector3()).x,toL=p=>B.Head.worldToLocal(p.clone()),qi=B.Head.getWorldQuaternion(new THREE.Quaternion()).invert()
+const hm=surf(J.cx,J.mouthY-.001,J.zf);if(hm){const gap=new THREE.Mesh(new THREE.CircleGeometry(1,24),new THREE.MeshBasicMaterial({color:0x2a0d0d}));gap.position.copy(toL(hm.point.add(new THREE.Vector3(0,0,.002))));gap.quaternion.copy(qi);gap.visible=false;gap.userData.s=.014/s;B.Head.add(gap);J.gap=gap}
+const cfg=window.P3D[pid]||{},EY=cfg.eye||[.47*J.Hh,.039*(J.mx.x-J.mn.x)/.215,.04,.022],ey=J.hp.y+EY[0],ex=EY[1],fh=surf(J.cx,J.hp.y+.7*J.Hh,J.zf),col=fh?skinAt(fh).multiplyScalar(.92):new THREE.Color(0xd9b49a)
+lids=new THREE.Group();for(const sx of[-1,1]){const h=surf(J.cx+sx*ex,ey,J.zf);if(!h)continue;const m=new THREE.Mesh(new THREE.SphereGeometry(1,20,12),new THREE.MeshStandardMaterial({color:col,roughness:.8}));m.position.copy(toL(h.point.add(new THREE.Vector3(0,.001,-.002))));m.quaternion.copy(qi);m.scale.set(EY[2]*.55/s,EY[3]*.62/s,Math.min(EY[2],.04)*.22/s);lids.add(m)
+const ln=new THREE.Mesh(new THREE.TorusGeometry(1,.06,6,24,Math.PI),new THREE.MeshBasicMaterial({color:col.clone().multiplyScalar(.45)}));ln.position.copy(m.position);ln.quaternion.copy(qi).multiply(E(0,0,Math.PI));ln.scale.set(EY[2]*.52/s,EY[3]*.3/s,.006/s);ln.translateZ(EY[2]*.18/s);lids.add(ln)}
+lids.visible=false;B.Head.add(lids)}
+function tex(w,h,draw,rep){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep)}return t}
+let ecg
+const LYAW=-.75
+function makeRoom(cfg){const g=new THREE.Group(),M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,...o}),box=(w,h,d,m,x,y,z)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);g.add(b);return b}
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(11,11),new THREE.MeshStandardMaterial({map:tex(256,256,(x,w,h)=>{x.fillStyle='#d9dde0';x.fillRect(0,0,w,h);for(let i=0;i<400;i++){x.fillStyle=`rgba(120,130,140,${Math.random()*.08})`;x.fillRect(Math.random()*w,Math.random()*h,3,3)}x.strokeStyle='#c3c9ce';x.lineWidth=3;x.strokeRect(0,0,w,h)},[9,9]),roughness:.55}));floor.rotation.x=-Math.PI/2;g.add(floor)
+const wallT=tex(512,512,(x,w,h)=>{x.fillStyle='#e8f0ee';x.fillRect(0,0,w,h);x.fillStyle='#7fb7ad';x.fillRect(0,h*.62,w,h*.38);x.fillStyle='#5e9a90';x.fillRect(0,h*.6,w,h*.03)},[3,1])
+const wm=new THREE.MeshStandardMaterial({map:wallT,roughness:.9})
+const back=new THREE.Mesh(new THREE.PlaneGeometry(11,4.8),wm);back.position.set(0,2.4,-2.2);g.add(back)
+const left=new THREE.Mesh(new THREE.PlaneGeometry(11,4.8),wm);left.rotation.y=Math.PI/2;left.position.set(-5,2.4,3);g.add(left)
+const right=left.clone();right.rotation.y=-Math.PI/2;right.position.x=5;g.add(right)
+const ceil=new THREE.Mesh(new THREE.PlaneGeometry(11,11),M(0xf4f6f6));ceil.rotation.x=Math.PI/2;ceil.position.set(0,4.8,3);g.add(ceil)
+const lamp=box(1.2,.04,.4,new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:1.2}),0,4.77,0)
+// exam bed
+const steel=M(0xb8c2c9,{metalness:.7,roughness:.35}),pad=M(0x3f7f86,{roughness:.6}),paper=M(0xf6f6f2),BX=cfg.bed?0.95:-1.6,BZ=cfg.bed?(cfg.bed==='sit'?-.4:0):-1.4,BY=cfg.bed?.0:0
+const g0=g;let gB=g;if(cfg.bed==='lie'){gB=new THREE.Group();gB.rotation.y=LYAW;g0.add(gB)}const box2=(w,h,d,m,x,y,z)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);gB.add(b);return b};const bx=cfg.bed?0:-1.6,bz=BZ,bh=cfg.bed==='lie'?.62:cfg.bed==='sit'?.46:.8;box2(2.1,.12,.8,pad,bx,bh,bz);box2(2.1,.01,.6,paper,bx,bh+.065,bz);if(cfg.bed!=='sit'){const hb=box2(.5,.1,.8,pad,bx-1.2,bh+.12,bz);hb.rotation.z=-.3}
+for(const[x,z]of[[bx-.95,bz-.32],[bx+.95,bz-.32],[bx-.95,bz+.32],[bx+.95,bz+.32]])box2(.05,bh-.06,.05,steel,x,(bh-.06)/2,z)
+box2(1.9,.04,.6,steel,bx,.2,bz);if(cfg.bed==='sit')box2(2.06,bh-.06,.78,M(0xe9eef0,{roughness:.5}),bx,(bh-.06)/2,bz)
+// curtain + track
+const ct=tex(256,64,(x,w,h)=>{x.fillStyle='#b9d7e4';x.fillRect(0,0,w,h);for(let i=0;i<w;i+=16){x.fillStyle='rgba(255,255,255,.35)';x.fillRect(i,0,6,h);x.fillStyle='rgba(40,80,110,.15)';x.fillRect(i+9,0,5,h)}})
+const cur=new THREE.Mesh(new THREE.PlaneGeometry(2.2,2.3),new THREE.MeshStandardMaterial({map:ct,side:THREE.DoubleSide,roughness:.9}));cur.rotation.y=Math.PI/2;cur.position.set(-4.9,1.75,.2);g.add(cur)
+box(.03,.03,4,steel,-4.85,2.95,0);box(.03,1.8,.03,steel,-4.85,3.85,0)
+// IV pole
+box(.025,1.9,.025,steel,1.7,.95,-1.5);box(.5,.03,.5,steel,1.7,.02,-1.5);box(.3,.02,.02,steel,1.7,1.88,-1.5)
+const bag=new THREE.Mesh(new THREE.CapsuleGeometry(.07,.16,4,12),new THREE.MeshStandardMaterial({color:0xdff2ff,transparent:true,opacity:.6,roughness:.1}));bag.position.set(1.6,1.72,-1.5);g.add(bag)
+// monitor on arm with ECG
+box(.05,.6,.05,steel,1.1,2.2,-2.15)
+const mc=document.createElement('canvas');mc.width=320;mc.height=200;ecg={c:mc,x:mc.getContext('2d'),t:new THREE.CanvasTexture(mc),p:0}
+ecg.t.colorSpace=THREE.SRGBColorSpace
+const mon=box(.7,.45,.06,M(0x1c2328),1.1,1.85,-2.1);const scr=new THREE.Mesh(new THREE.PlaneGeometry(.64,.39),new THREE.MeshBasicMaterial({map:ecg.t}));scr.position.set(1.1,1.85,-2.065);g.add(scr)
+// cabinet + sink
+const cab=M(0xf2f2ee);box(1.4,.9,.55,cab,-.2,.45,-1.95);box(1.45,.04,.6,M(0x9aa6ad,{roughness:.4}),-.2,.92,-1.95);box(.4,.12,.3,steel,-.2,.96,-1.95)
+for(const x of[-.55,-.2,.15])box(.3,.02,.01,steel,x,.75,-1.67)
+// wall cabinet, clock, poster
+box(1.2,.6,.3,cab,-.2,2.15,-2.05)
+const clk=new THREE.Mesh(new THREE.CircleGeometry(.18,32),new THREE.MeshBasicMaterial({map:tex(128,128,(x,w)=>{x.fillStyle='#fff';x.beginPath();x.arc(64,64,62,0,7);x.fill();x.strokeStyle='#333';x.lineWidth=5;x.stroke();for(let i=0;i<12;i++){const a=i*Math.PI/6;x.fillStyle='#333';x.fillRect(64+Math.cos(a)*50-2,64+Math.sin(a)*50-2,4,4)}x.lineWidth=5;x.beginPath();x.moveTo(64,64);x.lineTo(64,28);x.moveTo(64,64);x.lineTo(92,70);x.stroke()})}));clk.position.set(-1.6,2.5,-2.19);g.add(clk)
+const pst=new THREE.Mesh(new THREE.PlaneGeometry(.6,.8),new THREE.MeshBasicMaterial({map:tex(150,200,(x,w,h)=>{x.fillStyle='#fffdf6';x.fillRect(0,0,w,h);x.fillStyle='#c0392b';x.fillRect(0,0,w,34);x.fillStyle='#fff';x.font='bold 18px sans-serif';x.fillText('GCS 檢查',38,24);x.fillStyle='#345';x.font='13px sans-serif';['E 睜眼 1-4','V 語言 1-5','M 運動 1-6','','總分 3-15'].forEach((t,i)=>x.fillText(t,22,64+i*24))})}));pst.position.set(4.99,1.7,-.8);pst.rotation.y=-Math.PI/2;g.add(pst)
+return g}
+function drawECG(t){if(!ecg)return;const{x,c}=ecg;if(!ecg.init){x.fillStyle='#081210';x.fillRect(0,0,c.width,c.height);ecg.init=1}
+const hr=(window.P3D[pid]||{}).hr||78,ph=(t/1000*hr/60)%1,y=ph<.04?0:ph<.07?-60:ph<.1?25:ph<.3?0:ph<.38?-10*Math.sin((ph-.3)/.08*Math.PI):0,px=(t/8)%c.width,py=110+y
+x.fillStyle='#081210';x.fillRect(px+2,0,28,c.height);x.strokeStyle='#3cff8a';x.lineWidth=3;x.beginPath();if(ecg.lp!=null&&px>ecg.lp)x.moveTo(ecg.lp,ecg.ly);else x.moveTo(px,py);x.lineTo(px,py);x.stroke();ecg.lp=px;ecg.ly=py;ecg.t.needsUpdate=true}
+function makeChair(){const g=new THREE.Group(),dark=new THREE.MeshStandardMaterial({color:0x2a3138,roughness:.6}),steel=new THREE.MeshStandardMaterial({color:0xb9c4cc,metalness:.85,roughness:.3}),seat=new THREE.MeshStandardMaterial({color:0x3a2a20,roughness:.8})
+for(const sx of[-1,1]){const w=new THREE.Mesh(new THREE.TorusGeometry(.3,.025,10,40),dark);w.rotation.y=Math.PI/2;w.position.set(sx*.3,.3,-.08);g.add(w);const rim=new THREE.Mesh(new THREE.TorusGeometry(.27,.008,6,40),steel);rim.rotation.y=Math.PI/2;rim.position.set(sx*.33,.3,-.08);g.add(rim)
+for(let k=0;k<8;k++){const sp=new THREE.Mesh(new THREE.CylinderGeometry(.003,.003,.54),steel);sp.position.set(sx*.3,.3,-.08);sp.rotation.x=k*Math.PI/8;g.add(sp)}
+const cs=new THREE.Mesh(new THREE.TorusGeometry(.05,.015,8,20),dark);cs.rotation.y=Math.PI/2;cs.position.set(sx*.2,.06,.38);g.add(cs)
+for(const[x,y,z,h,rx]of[[sx*.24,.3,.25,.5,0],[sx*.24,.62,-.22,.75,-.12],[sx*.24,.48,.02,.5,Math.PI/2]]){const t=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,h),steel);t.position.set(x,y,z);t.rotation.x=rx;g.add(t)}}
+const st=new THREE.Mesh(new THREE.BoxGeometry(.46,.05,.46),seat);st.position.set(0,.48,.02);g.add(st);const bk=new THREE.Mesh(new THREE.BoxGeometry(.46,.5,.04),seat);bk.position.set(0,.76,-.22);bk.rotation.x=-.12;g.add(bk)
+const fr=new THREE.Mesh(new THREE.BoxGeometry(.44,.025,.22),steel);fr.position.set(0,.08,.45);g.add(fr);g.userData.fr=fr;g.userData.fs=[];return g}
+const GLB={},GLP={};function fetchG(u){return GLP[u]||(GLP[u]=fetch(u).then(r=>r.ok?r.arrayBuffer():Promise.reject(r.status)).then(b=>GLB[u]=b).catch(e=>{delete GLP[u];throw e}))}
+function loadG(u,ok,pr,er){const go=b=>new GLTFLoader().parse(b.slice(0),'',ok,er);if(GLB[u])return go(GLB[u]);fetchG(u).then(go).catch(()=>new GLTFLoader().load(u,ok,pr,er))}
+setTimeout(async()=>{for(const k of Object.keys(M3D)){try{await fetchG(M3D[k])}catch{}}},400);
+window.load3d=(u,id)=>{const cv=document.querySelector('.c3');if(!cv)return;drop3d();pid=id
+R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace
+S=new THREE.Scene();S.background=new THREE.Color(0xdfe8e6);S.add(makeRoom(window.P3D[id]||{}));S.add(new THREE.HemisphereLight(0xffffff,0x8a9a98,1.6));const d=new THREE.DirectionalLight(0xffffff,2.2);d.position.set(1.5,3,3);S.add(d);const rim=new THREE.DirectionalLight(0x8fd8ff,1.2);rim.position.set(-2,2,-2);S.add(rim)
+C=new THREE.PerspectiveCamera(30,1,.05,50);O=new OrbitControls(C,cv);O.enablePan=false;O.enableDamping=true;O.minDistance=.8;O.maxDistance=5.5;O.maxPolarAngle=Math.PI*.55;O.minAzimuthAngle=-1.25;O.maxAzimuthAngle=1.25;O.minPolarAngle=.45
+const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!R)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};new ResizeObserver(fit).observe(cv);fit()
+const cfg=window.P3D[id]||{};loadG(u,g=>{if(pid!==id)return;M=g.scene;S.add(M);B={};M.traverse(o=>{if(o.isBone)B[o.name]=o;if(o.isSkinnedMesh){mesh=o;o.frustumCulled=false}});rest={};for(const k in B)rest[k]=B[k].quaternion.clone()
+if(cfg.unskin)unskin(cfg.unskin,cfg.unskinLow);J=addJaw();M.updateMatrixWorld(true);if(J)attach()
+setPose('rest');for(const k in tgt)B[k].quaternion.copy(tgt[k]);M.updateMatrixWorld(true)
+if(cfg.bed==='lie'){M.quaternion.setFromEuler(new THREE.Euler(-Math.PI/2,Math.PI/2+LYAW,0,'YXZ'));M.updateMatrixWorld(true);setPose('rest');for(const k in tgt)B[k].quaternion.copy(tgt[k]);M.updateMatrixWorld(true);const hp=B.Hips.getWorldPosition(new THREE.Vector3());M.position.add(new THREE.Vector3(-hp.x-.08*Math.cos(LYAW),.74+(cfg.lift||.16)-hp.y,-hp.z+.08*Math.sin(LYAW)));M.updateMatrixWorld(true);mesh.skeleton.update();{const v=new THREE.Vector3(),n=mesh.geometry.attributes.position.count,ys=[];for(let k=0;k<n;k+=3){mesh.getVertexPosition(k,v);v.applyMatrix4(mesh.matrixWorld);ys.push(v.y)}ys.sort((a,b)=>a-b);M.position.y-=ys[Math.floor(ys.length*.02)]-.69;M.updateMatrixWorld(true)}}
+if(cfg.bed==='sit'){const hp=B.Hips.getWorldPosition(new THREE.Vector3());{const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];for(const mt of mats){mt.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','vec4 wq=modelMatrix*vec4(transformed,1.0);if(wq.z<-.005&&wq.y<.53)wq.y=.53+(wq.y-.53)*.04;vec4 mvPosition=viewMatrix*wq;gl_Position=projectionMatrix*mvPosition;')};mt.needsUpdate=true}}M.position.y+=.615-hp.y;M.position.z+=-.08-hp.z;M.updateMatrixWorld(true)
+const lh=B.LeftHand.getWorldPosition(new THREE.Vector3()),rh=B.RightHand.getWorldPosition(new THREE.Vector3()),pw=Math.max(.24,lh.distanceTo(rh)+.05),ph=.25,np=new THREE.Group();const page=(hl)=>tex(256,300,(x,w,h)=>{x.fillStyle='#e9e2cf';x.fillRect(0,0,w,h);x.fillStyle='#222';x.font='bold 40px serif';if(hl)x.fillText('申報',60,48);x.fillStyle='#888';for(let r=0;r<17;r++)for(let c=0;c<2;c++)x.fillRect(16+c*120,(hl?66:22)+r*13,104,5);x.fillStyle='#0002';x.fillRect(0,h/2-1,w,2);x.fillStyle='#0003';x.fillRect(hl?w-3:0,0,3,h)});for(const sd of[-1,1]){const half=new THREE.Mesh(new THREE.BoxGeometry(pw/2,ph,.006),[...Array(4)].map(()=>new THREE.MeshStandardMaterial({color:'#d8d0bb'})).concat([new THREE.MeshStandardMaterial({map:page(sd<0)}),new THREE.MeshStandardMaterial({map:page(false)})]));const hinge=new THREE.Group();half.position.x=sd*pw/4;hinge.add(half);hinge.rotation.y=-sd*.1;np.add(hinge)}np.position.copy(lh.clone().add(rh).multiplyScalar(.5)).add(new THREE.Vector3(0,.07,.015));{M.updateMatrixWorld(true);mesh.skeleton.update();const bi=[B.LeftHand,B.RightHand].map(b=>mesh.skeleton.bones.indexOf(b)),g=mesh.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,v=new THREE.Vector3();let zx=-9;for(let k=0;k<si.count;k+=2){let w=0;for(let j=0;j<4;j++)if(bi.includes(si.getComponent(k,j)))w+=sw.getComponent(k,j);if(w>.5){mesh.getVertexPosition(k,v);v.applyMatrix4(mesh.matrixWorld);if(v.y>np.position.y-.16)zx=Math.max(zx,v.z)}}if(zx>-9)np.position.z=zx+.004}np.rotation.x=-.12;S.add(np);window._paper=np}
+if(cfg.seated){const hp=B.Hips.getWorldPosition(new THREE.Vector3());M.position.y+=.64-hp.y;M.position.z+=.02-hp.z;M.updateMatrixWorld(true);chair=makeChair();chair.position.set(hp.x,0,0);S.add(chair);const ft=B.LeftToeBase.getWorldPosition(new THREE.Vector3()).add(B.RightToeBase.getWorldPosition(new THREE.Vector3())).multiplyScalar(.5),fl=B.LeftFoot.getWorldPosition(new THREE.Vector3());const fr=chair.userData.fr;fr.position.set(0,Math.min(ft.y,fl.y)-.075,(ft.z+fl.z)/2);chair.userData.fs.forEach(m=>{m.position.z=fr.position.z-.12;m.scale.y=1;});M.updateMatrixWorld(true)}
+const top=B.head_end.getWorldPosition(new THREE.Vector3()),hd=B.Head.getWorldPosition(new THREE.Vector3());if(cfg.bed==='lie'){const hp=B.Hips.getWorldPosition(new THREE.Vector3()),hd2=B.Head.getWorldPosition(new THREE.Vector3()),c=hp.clone().lerp(hd2,.35);O.target.copy(c);C.position.set(c.x+.6,c.y+3.75*Math.tan(.175),c.z+3.7)}else{const c=new THREE.Vector3(hd.x,top.y*.56,hd.z),H=(top.y+.35)*(cfg.cam||1);O.target.copy(c);C.position.set(c.x,c.y+H*2.4*Math.sin(.175),c.z+H*2.4*Math.cos(.175))}O.update();{const home={p:C.position.clone(),t:O.target.clone()},vb=document.querySelector(".viewbtn"),hint=document.querySelector(".hint3");ambStart(cfg.hr);O.enabled=false;if(vb)vb.onclick=()=>{O.enabled=!O.enabled;if(!O.enabled){C.position.copy(home.p);O.target.copy(home.t);O.update()}vb.classList.toggle("free",O.enabled);vb.textContent=O.enabled?"↩ 回到固定視角":"🔒 視角已固定";if(hint)hint.textContent=O.enabled?"拖曳可旋轉・雙指縮放・點肩膀＝按壓":"點肩膀＝按壓"}}
+window._dbg={C,O,B,get lids(){return lids},get J(){return J},THREE};if(window._q)pose3d(...window._q)},undefined,()=>{document.querySelector('.stage')?.classList.remove('has3d')})
+let down;cv.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);cv.addEventListener('pointerup',e=>{if(!down||!mesh||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;{tapBone('RightArm');window._tapped=performance.now()}const r=cv.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),C);const h=ray.intersectObject(mesh,true)[0];if(!h)return
+for(const n of['LeftShoulder','RightShoulder','LeftArm','RightArm']){const bp=B[n]?.getWorldPosition(new THREE.Vector3());if(bp&&bp.distanceTo(h.point)<.16){act(6);return}}})
+let last=performance.now();const tick=()=>{raf=requestAnimationFrame(tick);if(!R)return;if(mesh){const t=performance.now(),f=1-Math.exp(-(t-last)/tau);last=t;if(B.Head&&B.neck&&window._nq){B.Head.quaternion.multiply(window._nq[0].clone().invert());B.neck.quaternion.multiply(window._nq[1].clone().invert());window._nq=null}for(const k in tgt)B[k].quaternion.slerp(tgt[k],f);if(window._paper&&window._paperWait&&tgt.RightArm&&tgt.RightForeArm&&tgt.LeftArm&&B.RightArm.quaternion.angleTo(tgt.RightArm)<.04&&B.RightForeArm.quaternion.angleTo(tgt.RightForeArm)<.04&&B.LeftArm.quaternion.angleTo(tgt.LeftArm)<.04){window._paper.visible=true;window._paperWait=false}
+const cf=window.P3D[pid]||{};if(B.Spine02&&!cf.still){const bs=1+(.5+.5*Math.sin(t/(cf.breath||900)))*(cf.breathAmp||(cf.breath?.05:.035));B.Spine02.scale.setScalar(bs);for(const c of B.Spine02.children)if(c.isBone)c.scale.setScalar(1/bs)}
+if(B.Head&&B.neck&&t<nodUntil){const u=1-(nodUntil-t)/1100,e=(1-Math.cos(Math.min(1,Math.max(0,u))*2*Math.PI))/2,qh=E(e*.03,0,0),qn=E(e*.09,0,0);B.Head.quaternion.multiply(qh);B.neck.quaternion.multiply(qn);window._nq=[qh,qn]}
+if(J){const mur=cf.murmur&&document.querySelector('.stage svg.shut'),o=mur?.025+.025*Math.abs(Math.sin(t/140)):t<talkUntil?.05+.07*Math.abs(Math.sin(t/95))*(.6+.4*Math.sin(t/310)):0;J.jaw.quaternion.setFromAxisAngle(J.axis,o);if(J.gap){J.gap.visible=o>.02;J.gap.scale.set(J.gap.userData.s,J.gap.userData.s*Math.min(1,o*7)*.5,1)}}
+if(lids)lids.visible=!!(window.P3D[pid]||{}).lids&&!!document.querySelector('.stage svg.shut')}
+drawECG(performance.now());O.update();if(C.position.y>4.4){C.position.y=4.4;O.update()}R.render(S,C)};tick()}
+if(window._pend)load3d(...window._pend)
+</script><script>if(location.protocol==='file:'){const d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:9999;background:#b3261e;color:#fff;font:600 17px system-ui;padding:12px 16px;text-align:center';d.textContent='⚠ 你是直接雙擊打開檔案，3D 人物和語音無法載入，看到的會是舊的平面版。請用 GitHub Pages 網址開啟，或在資料夾執行 python -m http.server 後開 http://localhost:8000';document.body.appendChild(d)}</script></html>
