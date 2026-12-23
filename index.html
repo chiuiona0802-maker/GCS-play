@@ -303,20 +303,22 @@ const pos=mesh.geometry.attributes.position,si=mesh.geometry.attributes.skinInde
 for(let k=0;k<pos.count;k++){let has=false;for(let j=0;j<4;j++)if(armIdx.has(si.getComponent(k,j))&&sw.getComponent(k,j)>0)has=true;if(!has)continue;v.fromBufferAttribute(pos,k);if(low){if(v.y>hipY+.06)continue;let dh=1e9;for(const sg of segs.slice(4)){sg[0].closestPointToPoint(v,true,c);dh=Math.min(dh,c.distanceTo(v))}if(dh<.12)continue}let d=1e9;for(const[l]of segs){l.closestPointToPoint(v,true,c);d=Math.min(d,c.distanceTo(v))}if(d<thr)continue
 for(let j=0;j<4;j++)if(armIdx.has(si.getComponent(k,j)))si.setComponent(k,j,sp)}si.needsUpdate=true}
 function scrub(){const sk=mesh.skeleton,g=mesh.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,ix=n=>B[n]?sk.bones.indexOf(B[n]):-1
-const A=new Set(['LeftShoulder','LeftArm','LeftForeArm','LeftHand','RightShoulder','RightArm','RightForeArm','RightHand'].map(ix).filter(i=>i>=0))
-const L=new Set(['LeftUpLeg','LeftLeg','LeftFoot','RightUpLeg','RightLeg','RightFoot'].map(ix).filter(i=>i>=0))
-const H=new Set(['LeftForeArm','LeftHand','RightForeArm','RightHand'].map(ix).filter(i=>i>=0))
-const T=new Set(['Hips','Spine','Spine01','Spine02','neck','Head'].map(ix).filter(i=>i>=0))
-if(!A.size||!L.size)return 0
+const S=a=>new Set(a.map(ix).filter(i=>i>=0))
+const LA=S(['LeftShoulder','LeftArm','LeftForeArm','LeftHand']),RA=S(['RightShoulder','RightArm','RightForeArm','RightHand'])
+const A=new Set([...LA,...RA]),L=S(['LeftUpLeg','LeftLeg','LeftFoot','RightUpLeg','RightLeg','RightFoot'])
+const H=S(['LeftForeArm','LeftHand','RightForeArm','RightHand']),T=S(['Hips','Spine','Spine01','Spine02','neck','Head'])
+if(!A.size)return 0
 let n=0
-for(let k=0;k<si.count;k++){let a=0,l=0,h=0,t2=0
+for(let k=0;k<si.count;k++){let la=0,ra=0,aa=0,ll=0,hh=0,tt=0
 for(let j=0;j<4;j++){const b=si.getComponent(k,j),w=sw.getComponent(k,j);if(w<=0)continue
-if(A.has(b))a+=w;else if(L.has(b))l+=w
-if(H.has(b))h+=w;else if(T.has(b))t2+=w}
-let keep=null,drop=null
-if(a>0&&l>0){drop=a>=l?L:A}
-else if(h>0&&t2>0){drop=h>=t2?T:H}
-if(!drop)continue
+if(LA.has(b))la+=w;if(RA.has(b))ra+=w
+if(A.has(b))aa+=w;else if(L.has(b))ll+=w
+if(H.has(b))hh+=w;else if(T.has(b))tt+=w}
+const drop=new Set()
+if(la>0&&ra>0)for(const b of(la>=ra?RA:LA))drop.add(b)
+if(aa>0&&ll>0)for(const b of(aa>=ll?L:A))drop.add(b)
+if(hh>0&&tt>0)for(const b of(hh>=tt?T:H))drop.add(b)
+if(!drop.size)continue
 const W=[0,0,0,0];let t=0
 for(let j=0;j<4;j++){const b=si.getComponent(k,j);let w=sw.getComponent(k,j);if(drop.has(b))w=0;W[j]=w;t+=w}
 if(t<=0)continue
