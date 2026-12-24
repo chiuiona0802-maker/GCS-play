@@ -282,8 +282,23 @@ clearTimeout(window._r1);if(name==='push'&&!(cfg.poses||{}).push){tau=170;setPos
 const speaks=/「/.test(text||'')||a===2&&text&&text.startsWith('（病人正確');if(speaks)talkUntil=now+Math.min(4200,900+(text||'').length*110);else talkUntil=0
 if(a===1&&cfg.nod!==false&&speaks)nodUntil=now+1100}
 function settle(cfg){tau=650;setPose('rest');const lie=cfg.bed==='lie';if(tgt.Head)tgt.Head.multiply(E(lie?.12:.16,0,lie?0:.05));if(!lie&&tgt.Spine02)tgt.Spine02.multiply(E(.07,0,0));if(!lie&&tgt.Spine01)tgt.Spine01.multiply(E(.04,0,0));hold=setTimeout(()=>{tau=1100;setPose('rest')},1300)}
-let ambA=null,ambT=0,ambC=null;function ambStart(hr){ambStop();if(window._mute)return;try{ambA=new Audio('voice/amb.mp3');ambA.loop=true;ambA.volume=.28;ambA.play().catch(()=>{})}catch{};try{ambC=ambC||new (window.AudioContext||window.webkitAudioContext)();ambC.resume?.();const beep=()=>{const o=ambC.createOscillator(),g=ambC.createGain(),t=ambC.currentTime;o.type='square';o.frequency.value=1450;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.004);g.gain.setValueAtTime(.05,t+.07);g.gain.exponentialRampToValueAtTime(.0005,t+.1);o.connect(g).connect(ambC.destination);o.start(t);o.stop(t+.11)};beep();ambT=setInterval(beep,60000/(hr||75))}catch{}}
-function ambStop(){try{ambA?.pause()}catch{};ambA=null;clearInterval(ambT);ambT=0}
+let ambA=null,ambT=0,ambC=null;function ambStart(hr){ambStop();if(window._mute)return;try{ambA=new Audio('voice/amb.mp3');ambA.loop=true;ambA.volume=.28;ambA.play().catch(()=>{})}catch{};try{ambC=ambC||new (window.AudioContext||window.webkitAudioContext)();ambC.resume?.();const beep=()=>{const o=ambC.createOscillator(),g=ambC.createGain(),t=ambC.currentTime;o.type='square';o.frequency.value=1450;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.004);g.gain.setValueAtTime(.05,t+.07);g.gain.exponentialRampToValueAtTime(.0005,t+.1);o.connect(g).connect(ambC.destination);o.start(t);o.stop(t+.11)};beep();ambT=setInterval(beep,60000/(hr||75))}catch{}
+ setTimeout(()=>ambHint(ambBlocked()),900)}
+function ambStop(){try{ambA?.pause()}catch{};ambA=null;clearInterval(ambT);ambT=0;if(typeof ambHint==='function')ambHint(false)}
+// 瀏覽器會擋掉沒有使用者互動的自動播放（直接開網址或重新整理時）。
+// 任何一次點擊、觸控或按鍵都拿來喚醒音訊並補播背景音，不然心跳嗶聲這個線索會整個消失。
+let ambHintEl=null
+function ambHint(on){if(on&&!ambHintEl){ambHintEl=document.createElement('button')
+ ambHintEl.textContent='🔇 點一下畫面開啟聲音'
+ ambHintEl.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:99;padding:11px 18px;border:0;border-radius:999px;background:rgba(15,23,42,.86);color:#fff;font:inherit;font-size:15px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.3)'
+ ambHintEl.onclick=()=>ambWakeUp()
+ document.body.appendChild(ambHintEl)}
+ else if(!on&&ambHintEl){ambHintEl.remove();ambHintEl=null}}
+const ambBlocked=()=>!!(ambA&&ambA.paused&&!window._mute)
+const ambWakeUp=()=>{try{ambC?.resume?.()}catch{}
+ if(ambBlocked())ambA.play().catch(()=>{})
+ setTimeout(()=>ambHint(ambBlocked()),300)}
+for(const ev of ['pointerdown','touchstart','keydown'])addEventListener(ev,ambWakeUp,{capture:true,passive:true})
 window.toggleMute=()=>{window._mute=!window._mute;const b=document.querySelector('.mutebtn');for(const b of document.querySelectorAll('.mutebtn2'))b.textContent=window._mute?'🔇 背景音已關（關主）':'🔊 關掉背景音（關主）';window._mute?ambStop():ambStart((window.P3D[pid]||{}).hr)}
 window.ambHush=()=>ambStop();window.ambWake=()=>{if(mesh)ambStart((window.P3D[pid]||{}).hr)};
 window.drop3d=()=>{ambStop();cancelAnimationFrame(raf);R?.dispose();R=null;mesh=null;pid=-1}
