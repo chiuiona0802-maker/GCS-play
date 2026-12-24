@@ -34,7 +34,7 @@ const M3D={0:"models/A.glb",1:"models/B.glb",2:"models/C.glb",3:"models/D.glb",4
 const V=(x,y,z)=>{const l=Math.hypot(x,y,z);return{x:x/l,y:y/l,z:z/l}}
 window.P3D={
 0:{pain:"rigid",unskin:.085,unskinLow:1,legZ:.1,nod:false,still:1,hr:45,bed:"lie",breath:520,idle:{arms:{RightArm:V(-.22,-1,-.12),RightForeArm:V(-.12,-1,-.08),LeftArm:V(.22,-1,-.12),LeftForeArm:V(.12,-1,-.08)}},poses:{rigid:{arms:{RightArm:V(-.26,-1,.04),RightForeArm:V(-.26,-1,.06),LeftArm:V(.26,-1,.04),LeftForeArm:V(.26,-1,.06)},roll:{RightArm:1.15,LeftArm:-1.15,RightForeArm:.7,LeftForeArm:-.7},rot:{Head:[-.35,0,0]}}}},
-1:{hr:130,idle:{reach:{Right:['LeftShoulder','LeftArm',.6,[-.05,-.04,0],[-.25,-.75,1.1],1,.02]},roll:{RightForeArm:-.5}}},
+1:{hr:130,raiseRoll:2.1,idle:{reach:{Right:['LeftShoulder','LeftArm',.6,[-.05,-.04,0],[-.25,-.75,1.1],1,.02]},roll:{RightForeArm:-.5}}},
 2:{hr:120,cam:1.15,idle:{reach:{Right:['RightUpLeg','RightLeg',.12,[-.075,0,0],[-1,0,-.3],1,.03],Left:['RightUpLeg','RightLeg',.12,[.07,0,0],[1,0,-.3],1,.03]},rot:{Spine:[.3,0,0],Spine01:[.35,0,0],Spine02:[.25,0,0],Head:[-.55,0,0]}}},
 3:{firmHand:.85,lids:1,breathAmp:.1,eye:[.189,.046,.05,.028],mouth:.025,hr:108,bed:"lie",lift:.24,breath:260,idle:{rot:{Head:[.5,-.3,0],neck:[.22,-.14,0]},keepRot:1,arms:{RightArm:V(-.22,-1,-.12),RightForeArm:V(-.12,-1,-.08),LeftArm:V(.22,-1,-.12),LeftForeArm:V(.12,-1,-.08)}},poses:{push:{arms:{RightArm:V(-.75,-1,.25),RightForeArm:V(-.5,-1,.35),LeftArm:V(.35,-.7,.5),LeftForeArm:V(-.65,.35,.55)},rot:{Head:[.5,-.3,0],neck:[.22,-.14,0]}}}},
 4:{seated:1,hr:88},
