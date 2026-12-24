@@ -229,8 +229,8 @@ window.addEventListener('keydown',e=>{
  if(!e.repeat)toggleDev()
 })
 {const logo=$('nav b');let taps=[]
-logo.style.cssText='user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer'
-logo.addEventListener('click',()=>{const t=Date.now();taps=taps.filter(x=>t-x<2500);taps.push(t);if(taps.length>=5){taps=[];toggleDev()}})}
+logo.style.cssText='user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;cursor:pointer'
+logo.addEventListener('click',()=>{const t=Date.now();taps=taps.filter(x=>t-x<6000);taps.push(t);if(taps.length>=5){taps=[];toggleDev()}})}
 $('form').onsubmit=async e=>{
  e.preventDefault()
  const value=pin.value
