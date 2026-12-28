@@ -21,19 +21,24 @@ dialog p{margin:4px 0 12px;min-height:26px;color:#ffada6}dialog button{flex:1}
 <script>
 const rows=[
 ['躺著不動，呼吸一陣快一陣慢。頭部後方的紗布滲著血。','沒有任何反應。','沒有聲音。','沒有聲音。','沒有聲音。','手沒有動。','沒有發出聲音。手臂和腳突然僵直伸直，手腕往內翻。'],
-['臉色蒼白，一手按著左肩，衣服上有血。','「我聽得到，不用那麼大聲……」','','「工廠……我剛才在工廠講完話……這裡還是工廠嗎？」','「早上吧……我要回去開會。」（此時是傍晚）','用右手握住，力氣還可以。','「你幹什麼！」把你的手推開。'],
-['咬著牙，兩手壓著腿上的傷口，身上還穿著盔甲。','「別管我！先去救我的部下！」','','「這座島的海灘……我們的船停在礁石外面，靠不過來。」','「四月底，天剛亮的時候。我記得很清楚，我們一早就上岸了。」','用力握住，還想撐著站起來。','「我腿上的痛已經夠多了！」把你的手撥開。'],
+['臉色蒼白，一手按著左肩，衣服上有血。','「我聽得到，不用那麼大聲……xx、土地、xx……」','','「工廠……我剛才在工廠講完話……這裡還是工廠嗎？」','「早上吧……我要回去開會。」（此時是傍晚）','用右手握住，力氣還可以。','「你幹什麼！」把你的手推開。'],
+['咬著牙，兩手壓著腿上的傷口，身上還穿著盔甲。','「別管我！先去救我的部下！」','','「這裡是急診室。我的船還停在礁石外，快放我回去！」','「四月底，天剛亮的時候。我記得很清楚，我們一早就上岸了。」','用力握住，還想撐著站起來。','「我腿上的痛已經夠多了！」把你的手撥開。'],
 ['呼吸又快又淺，偶爾咳嗽，額頭發燙。一隻腳包著紗布，發黑。','頭微微轉向你，又沒有動靜了。','「……鐵……血……」','「皇帝……叫皇帝來……」','「……戰爭……」然後沒有聲音。','沒有照做。','皺眉，手伸過來想把你的手撥開。'],
-['坐在輪椅上，臉色灰白，講話時有點喘。','「我很好，只是有點累。桌上還有一堆公文等我看。」','','「首都的海軍醫院。我女兒硬要我來做檢查。」','「三月底，戰爭還沒打完的春天。」','用力握住，握得很穩。','「你這是在做什麼？」'],
+['坐在輪椅上，臉色灰白，講話時有點喘。','「我很好，只是有點累。桌上還有一堆公文等我看。」','','「這裡是急診室。我剛才還在休養的小屋裡……」','「四月中，歐洲的戰爭快打完了。」','用力握住，握得很穩。','「你這是在做什麼？」'],
 ['躺著，臉發紅，嘴裡小聲喃喃自語，聽不清楚。','喃喃自語停了下來，頭轉向你。','','「這裡……是我的醫院吧？我還要看診……」','「今天晚上要去開會……演講稿還沒寫完……」','慢慢握住。','皺眉說「痛……」'],
-['皮膚偏黃，肚子脹大，看起來很疲倦。','「我聽得到……你們辛苦了。」','','「北方的一間醫院……我北上來開會，談和平統一的事。」','「應該是秋天吧……會議還沒開完……」（此時已是隔年春天）','慢慢握住，力氣比較弱，但有照做。','「哎唷……我已經夠痛了。」'],
+['皮膚偏黃，肚子脹大，看起來很疲倦。','「我聽得到……你們辛苦了。」','','「這裡是……神戶嗎？」','「一月底吧……」','慢慢握住，力氣比較弱，但有照做。','「哎唷……我已經夠痛了。」'],
 ['坐在床邊，精神不錯，正在看報紙。','「大夫，我等老半天兒了，我就是有點兒頭暈，到底啥時候兒能回家？」','','「急診室兒啊。當年兒我在這島上蓋了頭一條鐵道，如今連醫院都這麼大兒了。」','「今兒個晚上，我清楚得很，你們別再問了。」','用力握住。','「你這大夫怎麼回事兒！」']
 ]
-const VOICE={1:[1,3,4,6],2:[1,3,4,6],3:[2,3,4],4:[1,3,4,6,8],5:[3,4,6],6:[1,3,4,6],7:[1,3,4,6]}
+// 全部錄過語音的組合（病人索引 → 動作編號）
+const VOICE_ALL={1:[1,3,4,6],2:[1,3,4,6],3:[2,3,4],4:[1,3,4,6,8],5:[3,4,6],6:[1,3,4,6],7:[1,3,4,6]}
+// 台詞改過、語音還沒重錄的組合：暫時不播舊語音，字幕照樣逐字顯示。
+// 重錄好一個就從這裡刪掉一個。目前待錄：B1、C3、E3、E4、G3、G4。
+const VOICE_TODO={1:[1],2:[3],4:[3,4],6:[3,4]}
+const VOICE=Object.fromEntries(Object.entries(VOICE_ALL).map(([k,v])=>[k,v.filter(a=>!(VOICE_TODO[k]||[]).includes(a))]))
 const M3D={0:"models/A.glb",1:"models/B.glb",2:"models/C.glb",3:"models/D.glb",4:"models/E.glb",5:"models/F.glb",6:"models/G.glb",7:"models/H.glb"}
 const V=(x,y,z)=>{const l=Math.hypot(x,y,z);return{x:x/l,y:y/l,z:z/l}}
 window.P3D={
-0:{pain:"rigid",unskin:.085,unskinLow:1,legZ:.1,nod:false,still:1,hr:45,bed:"lie",breath:520,idle:{arms:{RightArm:V(-.22,-1,-.12),RightForeArm:V(-.12,-1,-.08),LeftArm:V(.22,-1,-.12),LeftForeArm:V(.12,-1,-.08)}},poses:{rigid:{arms:{RightArm:V(-.26,-1,.04),RightForeArm:V(-.26,-1,.06),LeftArm:V(.26,-1,.04),LeftForeArm:V(.26,-1,.06)},roll:{RightArm:1.15,LeftArm:-1.15,RightForeArm:.7,LeftForeArm:-.7},rot:{Head:[-.35,0,0]}}}},
+0:{pain:"rigid",lids:1,unskin:.085,unskinLow:1,legZ:.1,nod:false,hr:45,bed:"lie",cheyne:{T:20000,fast:420,slow:1600,amp:.07},idle:{arms:{RightArm:V(-.22,-1,-.12),RightForeArm:V(-.12,-1,-.08),LeftArm:V(.22,-1,-.12),LeftForeArm:V(.12,-1,-.08)}},poses:{rigid:{arms:{RightArm:V(-.26,-1,.04),RightForeArm:V(-.26,-1,.06),LeftArm:V(.26,-1,.04),LeftForeArm:V(.26,-1,.06)},roll:{RightArm:1.15,LeftArm:-1.15,RightForeArm:.7,LeftForeArm:-.7},rot:{Head:[-.35,0,0]}}}},
 1:{hr:130,idle:{reach:{Right:['LeftShoulder','LeftArm',.6,[-.05,-.04,0],[-.25,-.75,1.1],1,.02]},roll:{RightForeArm:-.5}}},
 2:{hr:120,cam:1.15,idle:{reach:{Right:['RightUpLeg','RightLeg',.12,[-.075,0,0],[-1,0,-.3],1,.03],Left:['RightUpLeg','RightLeg',.12,[.07,0,0],[1,0,-.3],1,.03]},rot:{Spine:[.3,0,0],Spine01:[.35,0,0],Spine02:[.25,0,0],Head:[-.55,0,0]}}},
 3:{firmHand:.85,lids:1,breathAmp:.1,hr:108,bed:"lie",lift:.24,breath:260,idle:{rot:{Head:[.5,-.3,0],neck:[.22,-.14,0]},keepRot:1,arms:{RightArm:V(-.22,-1,-.12),RightForeArm:V(-.12,-1,-.08),LeftArm:V(.22,-1,-.12),LeftForeArm:V(.12,-1,-.08)}},poses:{push:{arms:{RightArm:V(-.75,-1,.25),RightForeArm:V(-.5,-1,.35),LeftArm:V(.35,-.7,.5),LeftForeArm:V(-.65,.35,.55)},rot:{Head:[.5,-.3,0],neck:[.22,-.14,0]}}}},
@@ -253,7 +258,10 @@ window.onhashchange=render;render()
 </script>
 <script type="module">
 import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-let R,S,C,O,M,B={},rest={},tgt={},mesh,raf,J,lids,chair,pid=-1,talkUntil=0,nodUntil=0,hold=0,tau=110
+let R,S,C,O,M,B={},rest={},tgt={},mesh,raf,J,lids,chair,pid=-1,talkUntil=0,nodUntil=0,hold=0,tau=110,bPh=0,bLast=0
+// 監視器的嗶聲速度與心電圖波形一律用這個固定值，八個病人都一樣。
+// P3D 裡每個人的 hr 只留著當設計紀錄，監視器刻意不讀它，免得洩漏心跳站的答案。
+const MONHR=78
 const V=(x,y,z)=>new THREE.Vector3(x,y,z).normalize(),E=(x,y,z)=>new THREE.Quaternion().setFromEuler(new THREE.Euler(x,y,z))
 const CH={Hips:'Spine',Spine:'Spine01',Spine01:'Spine02',Spine02:'neck',neck:'Head',RightArm:'RightForeArm',RightForeArm:'RightHand',LeftArm:'LeftForeArm',LeftForeArm:'LeftHand',RightUpLeg:'RightLeg',RightLeg:'RightFoot',LeftUpLeg:'LeftLeg',LeftLeg:'LeftFoot'}
 const STAND={RightArm:V(-.12,-1,.12),RightForeArm:V(-.04,-1,.22),LeftArm:V(.12,-1,.12),LeftForeArm:V(.04,-1,.22)}
@@ -282,7 +290,7 @@ clearTimeout(window._r1);if(name==='push'&&!(cfg.poses||{}).push){tau=170;setPos
 const speaks=/「/.test(text||'')||a===2&&text&&text.startsWith('（病人正確');if(speaks)talkUntil=now+Math.min(4200,900+(text||'').length*110);else talkUntil=0
 if(a===1&&cfg.nod!==false&&speaks)nodUntil=now+1100}
 function settle(cfg){tau=650;setPose('rest');const lie=cfg.bed==='lie';if(tgt.Head)tgt.Head.multiply(E(lie?.12:.16,0,lie?0:.05));if(!lie&&tgt.Spine02)tgt.Spine02.multiply(E(.07,0,0));if(!lie&&tgt.Spine01)tgt.Spine01.multiply(E(.04,0,0));hold=setTimeout(()=>{tau=1100;setPose('rest')},1300)}
-let ambA=null,ambT=0,ambC=null;function ambStart(hr){ambStop();if(window._mute)return;try{ambA=new Audio('voice/amb.mp3');ambA.loop=true;ambA.volume=.28;ambA.play().catch(()=>{})}catch{};try{ambC=ambC||new (window.AudioContext||window.webkitAudioContext)();ambC.resume?.();const beep=()=>{const o=ambC.createOscillator(),g=ambC.createGain(),t=ambC.currentTime;o.type='square';o.frequency.value=1450;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.004);g.gain.setValueAtTime(.05,t+.07);g.gain.exponentialRampToValueAtTime(.0005,t+.1);o.connect(g).connect(ambC.destination);o.start(t);o.stop(t+.11)};beep();ambT=setInterval(beep,60000/(hr||75))}catch{}
+let ambA=null,ambT=0,ambC=null;function ambStart(){ambStop();if(window._mute)return;try{ambA=new Audio('voice/amb.mp3');ambA.loop=true;ambA.volume=.28;ambA.play().catch(()=>{})}catch{};try{ambC=ambC||new (window.AudioContext||window.webkitAudioContext)();ambC.resume?.();const beep=()=>{const o=ambC.createOscillator(),g=ambC.createGain(),t=ambC.currentTime;o.type='square';o.frequency.value=1450;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.004);g.gain.setValueAtTime(.05,t+.07);g.gain.exponentialRampToValueAtTime(.0005,t+.1);o.connect(g).connect(ambC.destination);o.start(t);o.stop(t+.11)};beep();ambT=setInterval(beep,60000/MONHR)}catch{}
  setTimeout(()=>ambHint(ambBlocked()),900)}
 function ambStop(){try{ambA?.pause()}catch{};ambA=null;clearInterval(ambT);ambT=0;if(typeof ambHint==='function')ambHint(false)}
 // 瀏覽器會擋掉沒有使用者互動的自動播放（直接開網址或重新整理時）。
@@ -299,8 +307,8 @@ const ambWakeUp=()=>{try{ambC?.resume?.()}catch{}
  if(ambBlocked())ambA.play().catch(()=>{})
  setTimeout(()=>ambHint(ambBlocked()),300)}
 for(const ev of ['pointerdown','touchstart','keydown'])addEventListener(ev,ambWakeUp,{capture:true,passive:true})
-window.toggleMute=()=>{window._mute=!window._mute;const b=document.querySelector('.mutebtn');for(const b of document.querySelectorAll('.mutebtn2'))b.textContent=window._mute?'🔇 背景音已關（關主）':'🔊 關掉背景音（關主）';window._mute?ambStop():ambStart((window.P3D[pid]||{}).hr)}
-window.ambHush=()=>ambStop();window.ambWake=()=>{if(mesh)ambStart((window.P3D[pid]||{}).hr)};
+window.toggleMute=()=>{window._mute=!window._mute;const b=document.querySelector('.mutebtn');for(const b of document.querySelectorAll('.mutebtn2'))b.textContent=window._mute?'🔇 背景音已關（關主）':'🔊 關掉背景音（關主）';window._mute?ambStop():ambStart()}
+window.ambHush=()=>ambStop();window.ambWake=()=>{if(mesh)ambStart()};
 window.drop3d=()=>{ambStop();cancelAnimationFrame(raf);R?.dispose();R=null;mesh=null;pid=-1}
 function addJaw(){const sk=mesh.skeleton,bi=n=>sk.bones.indexOf(B[n]),hb=bi('Head'),hf=bi('headfront');if(hb<0)return null
 const Mh=sk.boneInverses[hb].clone().invert(),hp=new THREE.Vector3().setFromMatrixPosition(Mh)
@@ -353,7 +361,7 @@ function surf(x,y,zf){const ray=new THREE.Raycaster(new THREE.Vector3(x,y,zf+1),
 function skinAt(h){try{const img=mesh.material.map.image,cv=document.createElement('canvas');cv.width=img.width;cv.height=img.height;const g=cv.getContext('2d');g.drawImage(img,0,0);const u=h.uv,d=g.getImageData(Math.floor(u.x*img.width),Math.floor((mesh.material.map.flipY?1-u.y:u.y)*img.height),1,1).data;return new THREE.Color(`rgb(${d[0]},${d[1]},${d[2]})`)}catch{return new THREE.Color(0xd9b49a)}}
 function attach(){S.updateMatrixWorld(true);const s=B.Head.getWorldScale(new THREE.Vector3()).x,toL=p=>B.Head.worldToLocal(p.clone()),qi=B.Head.getWorldQuaternion(new THREE.Quaternion()).invert()
 const hm=surf(J.cx,J.mouthY-.001,J.zf);if(hm){const gap=new THREE.Mesh(new THREE.CircleGeometry(1,24),new THREE.MeshBasicMaterial({color:0x2a0d0d}));gap.position.copy(toL(hm.point.add(new THREE.Vector3(0,0,.002))));gap.quaternion.copy(qi);gap.visible=false;gap.userData.s=.014/s;B.Head.add(gap);J.gap=gap}
-const cfg=window.P3D[pid]||{},EY=cfg.eye||[.47*J.Hh,.039*(J.mx.x-J.mn.x)/.215,.04,.022],ey=J.hp.y+EY[0],ex=EY[1],fh=surf(J.cx,J.hp.y+.7*J.Hh,J.zf),col=fh?skinAt(fh).multiplyScalar(.92):new THREE.Color(0xd9b49a)
+const cfg=window.P3D[pid]||{},EY=cfg.eye||[.47*J.Hh,.039*(J.mx.x-J.mn.x)/.215,.04,.022],ey=J.hp.y+EY[0],ex=EY[1],fh=surf(J.cx+EY[1],J.hp.y+EY[0]-.09*J.Hh,J.zf)||surf(J.cx,J.hp.y+.7*J.Hh,J.zf),col=fh?skinAt(fh).multiplyScalar(.92):new THREE.Color(0xd9b49a)
 lids=new THREE.Group();for(const sx of[-1,1]){const h=surf(J.cx+sx*ex,ey,J.zf);if(!h)continue;const m=new THREE.Mesh(new THREE.SphereGeometry(1,20,12),new THREE.MeshStandardMaterial({color:col,roughness:.8}));m.position.copy(toL(h.point.add(new THREE.Vector3(0,.001,-.002))));m.quaternion.copy(qi);m.scale.set(EY[2]*.55/s,EY[3]*.62/s,Math.min(EY[2],.04)*.22/s);lids.add(m)
 const ln=new THREE.Mesh(new THREE.TorusGeometry(1,.06,6,24,Math.PI),new THREE.MeshBasicMaterial({color:col.clone().multiplyScalar(.45)}));ln.position.copy(m.position);ln.quaternion.copy(qi).multiply(E(0,0,Math.PI));ln.scale.set(EY[2]*.52/s,EY[3]*.3/s,.006/s);ln.translateZ(EY[2]*.18/s);lids.add(ln)}
 lids.visible=false;B.Head.add(lids)}
@@ -395,7 +403,7 @@ const clk=new THREE.Mesh(new THREE.CircleGeometry(.18,32),new THREE.MeshBasicMat
 const pst=new THREE.Mesh(new THREE.PlaneGeometry(.6,.8),new THREE.MeshBasicMaterial({map:tex(150,200,(x,w,h)=>{x.fillStyle='#fffdf6';x.fillRect(0,0,w,h);x.fillStyle='#c0392b';x.fillRect(0,0,w,34);x.fillStyle='#fff';x.font='bold 18px sans-serif';x.fillText('GCS 檢查',38,24);x.fillStyle='#345';x.font='13px sans-serif';['E 睜眼 1-4','V 語言 1-5','M 運動 1-6','','總分 3-15'].forEach((t,i)=>x.fillText(t,22,64+i*24))})}));pst.position.set(4.99,1.7,-.8);pst.rotation.y=-Math.PI/2;g.add(pst)
 return g}
 function drawECG(t){if(!ecg)return;const{x,c}=ecg;if(!ecg.init){x.fillStyle='#081210';x.fillRect(0,0,c.width,c.height);ecg.init=1}
-const hr=(window.P3D[pid]||{}).hr||78,ph=(t/1000*hr/60)%1,y=ph<.04?0:ph<.07?-60:ph<.1?25:ph<.3?0:ph<.38?-10*Math.sin((ph-.3)/.08*Math.PI):0,px=(t/8)%c.width,py=110+y
+const ph=(t/1000*MONHR/60)%1,y=ph<.04?0:ph<.07?-60:ph<.1?25:ph<.3?0:ph<.38?-10*Math.sin((ph-.3)/.08*Math.PI):0,px=(t/8)%c.width,py=110+y
 x.fillStyle='#081210';x.fillRect(px+2,0,28,c.height);x.strokeStyle='#3cff8a';x.lineWidth=3;x.beginPath();if(ecg.lp!=null&&px>ecg.lp)x.moveTo(ecg.lp,ecg.ly);else x.moveTo(px,py);x.lineTo(px,py);x.stroke();ecg.lp=px;ecg.ly=py;ecg.t.needsUpdate=true}
 function makeChair(){const g=new THREE.Group(),dark=new THREE.MeshStandardMaterial({color:0x2a3138,roughness:.6}),steel=new THREE.MeshStandardMaterial({color:0xb9c4cc,metalness:.85,roughness:.3}),seat=new THREE.MeshStandardMaterial({color:0x3a2a20,roughness:.8})
 for(const sx of[-1,1]){const w=new THREE.Mesh(new THREE.TorusGeometry(.3,.025,10,40),dark);w.rotation.y=Math.PI/2;w.position.set(sx*.3,.3,-.08);g.add(w);const rim=new THREE.Mesh(new THREE.TorusGeometry(.27,.008,6,40),steel);rim.rotation.y=Math.PI/2;rim.position.set(sx*.33,.3,-.08);g.add(rim)
@@ -419,12 +427,18 @@ if(cfg.bed==='lie'){M.quaternion.setFromEuler(new THREE.Euler(-Math.PI/2,Math.PI
 if(cfg.bed==='sit'){const hp=B.Hips.getWorldPosition(new THREE.Vector3());{const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];for(const mt of mats){mt.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','vec4 wq=modelMatrix*vec4(transformed,1.0);if(wq.z<-.005&&wq.y<.53)wq.y=.53+(wq.y-.53)*.04;vec4 mvPosition=viewMatrix*wq;gl_Position=projectionMatrix*mvPosition;')};mt.needsUpdate=true}}M.position.y+=.615-hp.y;M.position.z+=-.08-hp.z;M.updateMatrixWorld(true)
 const lh=B.LeftHand.getWorldPosition(new THREE.Vector3()),rh=B.RightHand.getWorldPosition(new THREE.Vector3()),pw=Math.max(.24,lh.distanceTo(rh)+.05),ph=.25,np=new THREE.Group();const page=(hl)=>tex(256,300,(x,w,h)=>{x.fillStyle='#e9e2cf';x.fillRect(0,0,w,h);x.fillStyle='#222';x.font='bold 40px serif';if(hl)x.fillText('申報',60,48);x.fillStyle='#888';for(let r=0;r<17;r++)for(let c=0;c<2;c++)x.fillRect(16+c*120,(hl?66:22)+r*13,104,5);x.fillStyle='#0002';x.fillRect(0,h/2-1,w,2);x.fillStyle='#0003';x.fillRect(hl?w-3:0,0,3,h)});for(const sd of[-1,1]){const half=new THREE.Mesh(new THREE.BoxGeometry(pw/2,ph,.006),[...Array(4)].map(()=>new THREE.MeshStandardMaterial({color:'#d8d0bb'})).concat([new THREE.MeshStandardMaterial({map:page(sd<0)}),new THREE.MeshStandardMaterial({map:page(false)})]));const hinge=new THREE.Group();half.position.x=sd*pw/4;hinge.add(half);hinge.rotation.y=-sd*.1;np.add(hinge)}np.position.copy(lh.clone().add(rh).multiplyScalar(.5)).add(new THREE.Vector3(0,.07,.015));{M.updateMatrixWorld(true);mesh.skeleton.update();const bi=[B.LeftHand,B.RightHand].map(b=>mesh.skeleton.bones.indexOf(b)),g=mesh.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,v=new THREE.Vector3();let zx=-9;for(let k=0;k<si.count;k+=2){let w=0;for(let j=0;j<4;j++)if(bi.includes(si.getComponent(k,j)))w+=sw.getComponent(k,j);if(w>.5){mesh.getVertexPosition(k,v);v.applyMatrix4(mesh.matrixWorld);if(v.y>np.position.y-.16)zx=Math.max(zx,v.z)}}if(zx>-9)np.position.z=zx+.004}np.rotation.x=-.12;S.add(np);window._paper=np}
 if(cfg.seated){const hp=B.Hips.getWorldPosition(new THREE.Vector3());M.position.y+=.64-hp.y;M.position.z+=.02-hp.z;M.updateMatrixWorld(true);chair=makeChair();chair.position.set(hp.x,0,0);S.add(chair);const ft=B.LeftToeBase.getWorldPosition(new THREE.Vector3()).add(B.RightToeBase.getWorldPosition(new THREE.Vector3())).multiplyScalar(.5),fl=B.LeftFoot.getWorldPosition(new THREE.Vector3());const fr=chair.userData.fr;fr.position.set(0,Math.min(ft.y,fl.y)-.075,(ft.z+fl.z)/2);chair.userData.fs.forEach(m=>{m.position.z=fr.position.z-.12;m.scale.y=1;});M.updateMatrixWorld(true)}
-const top=B.head_end.getWorldPosition(new THREE.Vector3()),hd=B.Head.getWorldPosition(new THREE.Vector3());if(cfg.bed==='lie'){const hp=B.Hips.getWorldPosition(new THREE.Vector3()),hd2=B.Head.getWorldPosition(new THREE.Vector3()),c=hp.clone().lerp(hd2,.35);O.target.copy(c);C.position.set(c.x+.6,c.y+3.75*Math.tan(.175),c.z+3.7)}else{const c=new THREE.Vector3(hd.x,top.y*.56,hd.z),H=(top.y+.35)*(cfg.cam||1);O.target.copy(c);C.position.set(c.x,c.y+H*2.4*Math.sin(.175),c.z+H*2.4*Math.cos(.175))}O.update();{const home={p:C.position.clone(),t:O.target.clone()},vb=document.querySelector(".viewbtn"),hint=document.querySelector(".hint3");ambStart(cfg.hr);O.enabled=false;if(vb)vb.onclick=()=>{O.enabled=!O.enabled;if(!O.enabled){C.position.copy(home.p);O.target.copy(home.t);O.update()}vb.classList.toggle("free",O.enabled);vb.textContent=O.enabled?"↩ 回到固定視角":"🔒 視角已固定";if(hint)hint.textContent=O.enabled?"拖曳可旋轉・雙指縮放・點肩膀＝按壓":"點肩膀＝按壓"}}
+const top=B.head_end.getWorldPosition(new THREE.Vector3()),hd=B.Head.getWorldPosition(new THREE.Vector3());if(cfg.bed==='lie'){const hp=B.Hips.getWorldPosition(new THREE.Vector3()),hd2=B.Head.getWorldPosition(new THREE.Vector3()),c=hp.clone().lerp(hd2,.35);O.target.copy(c);C.position.set(c.x+.6,c.y+3.75*Math.tan(.175),c.z+3.7)}else{const c=new THREE.Vector3(hd.x,top.y*.56,hd.z),H=(top.y+.35)*(cfg.cam||1);O.target.copy(c);C.position.set(c.x,c.y+H*2.4*Math.sin(.175),c.z+H*2.4*Math.cos(.175))}O.update();{const home={p:C.position.clone(),t:O.target.clone()},vb=document.querySelector(".viewbtn"),hint=document.querySelector(".hint3");ambStart();O.enabled=false;if(vb)vb.onclick=()=>{O.enabled=!O.enabled;if(!O.enabled){C.position.copy(home.p);O.target.copy(home.t);O.update()}vb.classList.toggle("free",O.enabled);vb.textContent=O.enabled?"↩ 回到固定視角":"🔒 視角已固定";if(hint)hint.textContent=O.enabled?"拖曳可旋轉・雙指縮放・點肩膀＝按壓":"點肩膀＝按壓"}}
 window._dbg={C,O,B,get lids(){return lids},get J(){return J},THREE};if(window._q)pose3d(...window._q)},undefined,()=>{document.querySelector('.stage')?.classList.remove('has3d')})
 let down;cv.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);cv.addEventListener('pointerup',e=>{if(!down||!mesh||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const r=cv.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),C);const h=ray.intersectObject(mesh,true)[0];if(!h)return
 for(const n of['LeftShoulder','RightShoulder','LeftArm','RightArm']){const bp=B[n]?.getWorldPosition(new THREE.Vector3());if(bp&&bp.distanceTo(h.point)<.16){tapBone('RightArm');window._tapped=performance.now();act(6);return}}})
 let last=performance.now();const tick=()=>{raf=requestAnimationFrame(tick);if(!R)return;if(mesh){const t=performance.now(),f=1-Math.exp(-(t-last)/tau);last=t;if(B.Head&&B.neck&&window._nq){B.Head.quaternion.multiply(window._nq[0].clone().invert());B.neck.quaternion.multiply(window._nq[1].clone().invert());window._nq=null}for(const k in tgt)B[k].quaternion.slerp(tgt[k],f);if(window._paper&&window._paperWait&&tgt.RightArm&&tgt.RightForeArm&&tgt.LeftArm&&B.RightArm.quaternion.angleTo(tgt.RightArm)<.04&&B.RightForeArm.quaternion.angleTo(tgt.RightForeArm)<.04&&B.LeftArm.quaternion.angleTo(tgt.LeftArm)<.04){window._paper.visible=true;window._paperWait=false}
-const cf=window.P3D[pid]||{};if(B.Spine02&&!cf.still){const bs=1+(.5+.5*Math.sin(t/(cf.breath||900)))*(cf.breathAmp||(cf.breath?.05:.035));B.Spine02.scale.setScalar(bs);for(const c of B.Spine02.children)if(c.isBone)c.scale.setScalar(1/bs)}
+const cf=window.P3D[pid]||{};if(B.Spine02&&!cf.still){let bs
+if(cf.cheyne){// 陳施氏呼吸：一陣快而深 → 一陣慢而淺 → 幾乎停住，約 20 秒一輪
+const cy=cf.cheyne,g=.5+.5*Math.sin(2*Math.PI*t/cy.T-Math.PI/2)
+bPh+=Math.min(100,t-(bLast||t))/(cy.slow+(cy.fast-cy.slow)*g);bLast=t
+bs=1+(.5+.5*Math.sin(bPh))*cy.amp*(.12+.88*g)}
+else bs=1+(.5+.5*Math.sin(t/(cf.breath||900)))*(cf.breathAmp||(cf.breath?.05:.035))
+B.Spine02.scale.setScalar(bs);for(const c of B.Spine02.children)if(c.isBone)c.scale.setScalar(1/bs)}
 if(B.Head&&B.neck&&t<nodUntil){const u=1-(nodUntil-t)/1100,e=(1-Math.cos(Math.min(1,Math.max(0,u))*2*Math.PI))/2,qh=E(e*.03,0,0),qn=E(e*.09,0,0);B.Head.quaternion.multiply(qh);B.neck.quaternion.multiply(qn);window._nq=[qh,qn]}
 if(J){const mur=cf.murmur&&document.querySelector('.stage svg.shut'),o=mur?.025+.025*Math.abs(Math.sin(t/200)):t<talkUntil?.05+.07*Math.abs(Math.sin(t/150))*(.6+.4*Math.sin(t/400)):0;J.jaw.quaternion.setFromAxisAngle(J.axis,o);if(J.gap){J.gap.visible=o>.02;J.gap.scale.set(J.gap.userData.s,J.gap.userData.s*Math.min(1,o*7)*.5,1)}}
 if(lids)lids.visible=!!(window.P3D[pid]||{}).lids&&!!document.querySelector('.stage svg.shut')}
