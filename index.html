@@ -326,6 +326,38 @@ const I=[0,1,2,3].map(j=>si.getComponent(k,j)),W=[0,1,2,3].map(j=>sw.getComponen
 si.needsUpdate=sw.needsUpdate=true;mesh.bind(new THREE.Skeleton(bones,inv),mesh.bindMatrix)
 const axis=new THREE.Vector3(1,0,0).applyQuaternion(new THREE.Quaternion().setFromRotationMatrix(Mj).invert()).normalize()
 return{jaw,axis,Hh,hp,mn,mx,zf,mouthY,cx:pivot.x}}
+// Meshy 綁骨時會把一整片袍子錯綁到手臂上（H 最嚴重：後腰有 500 多個頂點綁在左上臂）。
+// 手一抬就整片被拖到身體後面，側面看得到一叢黑色尖刺。
+// 這不是薄薄一條熔接線，整個三角形都屬於同一根手臂骨，cut() 抓不到。
+// 判準：綁定姿勢下離該手臂骨線段超過 thr，**而且**低到髖部高度的，權重一定是錯的。
+// 只看距離不行：清朝寬袖本來就垂得離手臂骨頭很遠，會把真正的袖子也拆掉，
+// 變成一片破布掛在背後。H 離手臂 .16 以上的有 1678 個，其中只有 543 個在髖部高度。
+function unglue(thr){const sk=mesh.skeleton,g=mesh.geometry,pos=g.attributes.position,si=g.attributes.skinIndex,sw=g.attributes.skinWeight
+if(!si||!sw)return 0
+const bi=n=>B[n]?sk.bones.indexOf(B[n]):-1
+const bp=n=>new THREE.Vector3().setFromMatrixPosition(sk.boneInverses[bi(n)].clone().invert())
+const hip=bi('Hips');if(hip<0)return 0
+const lowY=bp('Hips').y+.15
+const seg=new Map()
+for(const[a,b2]of[['LeftShoulder','LeftArm'],['LeftArm','LeftForeArm'],['LeftForeArm','LeftHand'],
+['RightShoulder','RightArm'],['RightArm','RightForeArm'],['RightForeArm','RightHand']]){
+const ia=bi(a);if(ia<0||bi(b2)<0)continue;seg.set(ia,new THREE.Line3(bp(a),bp(b2)))}
+for(const sd of['Left','Right']){const ih=bi(sd+'Hand');if(ih<0||bi(sd+'ForeArm')<0)continue
+const h=bp(sd+'Hand'),f=bp(sd+'ForeArm');seg.set(ih,new THREE.Line3(h,h.clone().add(h.clone().sub(f).multiplyScalar(.6))))}
+const v=new THREE.Vector3(),q=new THREE.Vector3();let n=0
+for(let k=0;k<si.count;k++){let best=-1,bw=0
+for(let j=0;j<4;j++){const w=sw.getComponent(k,j);if(w>bw){bw=w;best=si.getComponent(k,j)}}
+const ln=seg.get(best);if(!ln)continue
+v.fromBufferAttribute(pos,k);if(v.y>lowY)continue
+ln.closestPointToPoint(v,true,q)
+if(v.distanceTo(q)<thr)continue
+let keep=0
+for(let j=0;j<4;j++){if(seg.has(si.getComponent(k,j)))sw.setComponent(k,j,0);else keep+=sw.getComponent(k,j)}
+if(keep<1e-5){si.setComponent(k,0,hip);sw.setComponent(k,0,1);for(let j=1;j<4;j++)sw.setComponent(k,j,0)}
+else for(let j=0;j<4;j++)sw.setComponent(k,j,sw.getComponent(k,j)/keep)
+n++}
+if(n){si.needsUpdate=true;sw.needsUpdate=true}
+window._unglue=n;return n}
 function unskin(thr,low){const sk=mesh.skeleton,bi=n=>sk.bones.indexOf(B[n]),bp=n=>new THREE.Vector3().setFromMatrixPosition(sk.boneInverses[bi(n)].clone().invert()),sp=low?bi('Hips'):bi('Spine02'),hipY=bp('Hips').y;if(sp<0)return
 const segs=[['RightArm','RightForeArm'],['RightForeArm','RightHand'],['LeftArm','LeftForeArm'],['LeftForeArm','LeftHand']].map(([a,b])=>[new THREE.Line3(bp(a),bp(b)),bi(a),bi(b)]),armIdx=new Set(segs.flatMap(x=>[x[1],x[2]]).concat([bi('RightHand'),bi('LeftHand')]))
 for(const sd of['Right','Left']){const h=bp(sd+'Hand'),f=bp(sd+'ForeArm');segs.push([new THREE.Line3(h,h.clone().add(h.clone().sub(f).normalize().multiplyScalar(.22))),bi(sd+'Hand'),bi(sd+'Hand')])}
@@ -336,6 +368,31 @@ for(let j=0;j<4;j++)if(armIdx.has(si.getComponent(k,j)))si.setComponent(k,j,sp)}
 // 手一抬，那個三角形就被拉成一根長尖刺（H 的官袍寬袖最嚴重，被拉到 100 倍以上）。
 // 一個三角形同時跨到手臂和下半身，解剖上不可能，直接刪掉。
 // （左右手交界不能刪：鎖骨中間本來就是左右肩相接，刪掉胸口會破洞。）
+// 綁定姿勢下量不出來的熔接：Meshy 把長袍裙襬熔在大腿上，H 一坐下大腿轉 90 度，
+// 熔住的三角形就被拉成尖刺，側面看得到一叢黑色碎片。
+// 要等實際姿勢擺好才知道哪些被拉爛。真實衣物不會被拉長 6 倍，拉過頭的一定是熔接。
+function cull(lim){const g=mesh.geometry,pos=g.attributes.position,idx=g.index
+if(!idx)return 0
+// 把幾個會用到的姿勢都擺一遍，取每個三角形的最大拉伸倍率。
+// 只看休息姿勢會漏掉只在舉手時才被扯開的熔接。
+const worst=new Float32Array(idx.count/3)
+const a=new THREE.Vector3(),c=new THREE.Vector3()
+const apply=nm=>{setPose(nm);for(const k in tgt)if(B[k])B[k].quaternion.copy(tgt[k])
+M.updateMatrixWorld(true);mesh.skeleton.update()}
+for(const nm of ['rest','raise','push','push2','grip','rigid']){
+try{apply(nm)}catch(e){continue}
+const cache=new Map()
+const gp=k=>{let v=cache.get(k);if(!v){v=new THREE.Vector3();mesh.getVertexPosition(k,v);cache.set(k,v)}return v}
+for(let t=0;t<idx.count;t+=3){const i0=idx.getX(t),i1=idx.getX(t+1),i2=idx.getX(t+2);let mx=0
+for(const[x,y]of[[i0,i1],[i1,i2],[i2,i0]]){a.fromBufferAttribute(pos,x);c.fromBufferAttribute(pos,y)
+const d=a.distanceTo(c);if(d>1e-6){const r=gp(x).distanceTo(gp(y))/d;if(r>mx)mx=r}}
+if(mx>worst[t/3])worst[t/3]=mx}}
+const keep=[];let n=0
+for(let t=0;t<idx.count;t+=3){if(worst[t/3]>lim){n++;continue}
+keep.push(idx.getX(t),idx.getX(t+1),idx.getX(t+2))}
+if(n)g.setIndex(new THREE.Uint32BufferAttribute(keep,1))
+try{apply('rest')}catch(e){}
+window._cull=n;return n}
 function cut(){const sk=mesh.skeleton,g=mesh.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,idx=g.index
 if(!idx||!si)return 0
 const ix=n=>B[n]?sk.bones.indexOf(B[n]):-1,S=a=>new Set(a.map(ix).filter(i=>i>=0))
@@ -450,10 +507,10 @@ S=new THREE.Scene();S.background=new THREE.Color(0xdfe8e6);S.add(makeRoom(window
 C=new THREE.PerspectiveCamera(30,1,.05,50);O=new OrbitControls(C,cv);O.enablePan=false;O.enableDamping=true;O.minDistance=.8;O.maxDistance=5.5;O.maxPolarAngle=Math.PI*.55;O.minAzimuthAngle=-1.25;O.maxAzimuthAngle=1.25;O.minPolarAngle=.45
 const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!R)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};new ResizeObserver(fit).observe(cv);fit()
 const cfg=window.P3D[id]||{};loadG(u,g=>{if(pid!==id)return;M=g.scene;S.add(M);B={};M.traverse(o=>{if(o.isBone)B[o.name]=o;if(o.isSkinnedMesh){mesh=o;o.frustumCulled=false}});rest={};for(const k in B)rest[k]=B[k].quaternion.clone()
-scrub();cut();if(cfg.unskin)unskin(cfg.unskin,cfg.unskinLow);if(cfg.firmHand)firmHand(cfg.firmHand);J=addJaw();M.updateMatrixWorld(true);if(J)attach()
+unglue(.16);scrub();cut();if(cfg.unskin)unskin(cfg.unskin,cfg.unskinLow);if(cfg.firmHand)firmHand(cfg.firmHand);J=addJaw();M.updateMatrixWorld(true);if(J)attach()
 setPose('rest');for(const k in tgt)B[k].quaternion.copy(tgt[k]);M.updateMatrixWorld(true)
 if(cfg.bed==='lie'){M.quaternion.setFromEuler(new THREE.Euler(-Math.PI/2,Math.PI/2+LYAW,0,'YXZ'));M.updateMatrixWorld(true);setPose('rest');for(const k in tgt)B[k].quaternion.copy(tgt[k]);M.updateMatrixWorld(true);const hp=B.Hips.getWorldPosition(new THREE.Vector3());M.position.add(new THREE.Vector3(-hp.x-.08*Math.cos(LYAW),.74+(cfg.lift||.16)-hp.y,-hp.z+.08*Math.sin(LYAW)));M.updateMatrixWorld(true);mesh.skeleton.update();{const v=new THREE.Vector3(),n=mesh.geometry.attributes.position.count,ys=[];for(let k=0;k<n;k+=3){mesh.getVertexPosition(k,v);v.applyMatrix4(mesh.matrixWorld);ys.push(v.y)}ys.sort((a,b)=>a-b);M.position.y-=ys[Math.floor(ys.length*.02)]-.69;M.updateMatrixWorld(true)}}
-if(cfg.bed==='sit'){const hp=B.Hips.getWorldPosition(new THREE.Vector3());{const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];for(const mt of mats){mt.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','vec4 wq=modelMatrix*vec4(transformed,1.0);if(wq.z<-.005&&wq.y<.53)wq.y=.53+(wq.y-.53)*.04;vec4 mvPosition=viewMatrix*wq;gl_Position=projectionMatrix*mvPosition;')};mt.needsUpdate=true}}M.position.y+=.615-hp.y;M.position.z+=-.08-hp.z;M.updateMatrixWorld(true)
+if(cfg.bed==='sit'){const hp=B.Hips.getWorldPosition(new THREE.Vector3());{const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];for(const mt of mats){mt.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','vec4 wq=modelMatrix*vec4(transformed,1.0);float fz=smoothstep(.06,-.005,wq.z),fy=smoothstep(.60,.53,wq.y);wq.y=mix(wq.y,.53+(wq.y-.53)*.04,fz*fy);float fb=smoothstep(.42,.50,wq.y)*smoothstep(.86,.78,wq.y);wq.z=mix(wq.z,max(wq.z,-.13),fb);vec4 mvPosition=viewMatrix*wq;gl_Position=projectionMatrix*mvPosition;')};mt.needsUpdate=true}}M.position.y+=.615-hp.y;M.position.z+=-.08-hp.z;M.updateMatrixWorld(true)
 const lh=B.LeftHand.getWorldPosition(new THREE.Vector3()),rh=B.RightHand.getWorldPosition(new THREE.Vector3()),pw=Math.max(.24,lh.distanceTo(rh)+.05),ph=.25,np=new THREE.Group();const page=(hl)=>tex(256,300,(x,w,h)=>{x.fillStyle='#e9e2cf';x.fillRect(0,0,w,h);x.fillStyle='#222';x.font='bold 40px serif';if(hl)x.fillText('申報',60,48);x.fillStyle='#888';for(let r=0;r<17;r++)for(let c=0;c<2;c++)x.fillRect(16+c*120,(hl?66:22)+r*13,104,5);x.fillStyle='#0002';x.fillRect(0,h/2-1,w,2);x.fillStyle='#0003';x.fillRect(hl?w-3:0,0,3,h)});for(const sd of[-1,1]){const half=new THREE.Mesh(new THREE.BoxGeometry(pw/2,ph,.006),[...Array(4)].map(()=>new THREE.MeshStandardMaterial({color:'#d8d0bb'})).concat([new THREE.MeshStandardMaterial({map:page(sd<0)}),new THREE.MeshStandardMaterial({map:page(false)})]));const hinge=new THREE.Group();half.position.x=sd*pw/4;hinge.add(half);hinge.rotation.y=-sd*.1;np.add(hinge)}np.position.copy(lh.clone().add(rh).multiplyScalar(.5)).add(new THREE.Vector3(0,.07,.015));{M.updateMatrixWorld(true);mesh.skeleton.update();const bi=[B.LeftHand,B.RightHand].map(b=>mesh.skeleton.bones.indexOf(b)),g=mesh.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,v=new THREE.Vector3();let zx=-9;for(let k=0;k<si.count;k+=2){let w=0;for(let j=0;j<4;j++)if(bi.includes(si.getComponent(k,j)))w+=sw.getComponent(k,j);if(w>.5){mesh.getVertexPosition(k,v);v.applyMatrix4(mesh.matrixWorld);if(v.y>np.position.y-.16)zx=Math.max(zx,v.z)}}if(zx>-9)np.position.z=zx+.004}// 報紙原本下緣比手還低 5.5 公分，把兩隻手整個蓋住，紙角還往下戳進袍子。
 // 抬高並縮小一點，讓手抓在下緣兩角露出來，才像在看報。
 // 要放在 z 算完之後，否則會動到挑手部頂點的高度門檻。
@@ -461,6 +518,7 @@ np.position.y+=.085;np.scale.setScalar(.9)
 np.rotation.x=-.12;S.add(np);window._paper=np}
 if(cfg.seated){const hp=B.Hips.getWorldPosition(new THREE.Vector3());M.position.y+=.64-hp.y;M.position.z+=.02-hp.z;M.updateMatrixWorld(true);chair=makeChair();chair.position.set(hp.x,0,0);S.add(chair);const ft=B.LeftToeBase.getWorldPosition(new THREE.Vector3()).add(B.RightToeBase.getWorldPosition(new THREE.Vector3())).multiplyScalar(.5),fl=B.LeftFoot.getWorldPosition(new THREE.Vector3());const fr=chair.userData.fr;fr.position.set(0,Math.min(ft.y,fl.y)-.075,(ft.z+fl.z)/2);chair.userData.fs.forEach(m=>{m.position.z=fr.position.z-.12;m.scale.y=1;});M.updateMatrixWorld(true)}
 const top=B.head_end.getWorldPosition(new THREE.Vector3()),hd=B.Head.getWorldPosition(new THREE.Vector3());if(cfg.bed==='lie'){const hp=B.Hips.getWorldPosition(new THREE.Vector3()),hd2=B.Head.getWorldPosition(new THREE.Vector3()),c=hp.clone().lerp(hd2,.35);O.target.copy(c);C.position.set(c.x+.6,c.y+3.75*Math.tan(.175),c.z+3.7)}else{const c=new THREE.Vector3(hd.x,top.y*.56,hd.z),H=(top.y+.35)*(cfg.cam||1);O.target.copy(c);C.position.set(c.x,c.y+H*2.4*Math.sin(.175),c.z+H*2.4*Math.cos(.175))}O.update();{const home={p:C.position.clone(),t:O.target.clone()},vb=document.querySelector(".viewbtn"),hint=document.querySelector(".hint3");ambStart();O.enabled=false;if(vb)vb.onclick=()=>{O.enabled=!O.enabled;if(!O.enabled){C.position.copy(home.p);O.target.copy(home.t);O.update()}vb.classList.toggle("free",O.enabled);vb.textContent=O.enabled?"↩ 回到固定視角":"🔒 視角已固定";if(hint)hint.textContent=O.enabled?"拖曳可旋轉・雙指縮放・點肩膀＝按壓":"點肩膀＝按壓"}}
+cull(6)
 window._dbg={C,O,B,get lids(){return lids},get J(){return J},THREE};if(window._q)pose3d(...window._q)},undefined,()=>{document.querySelector('.stage')?.classList.remove('has3d')})
 let down;cv.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);cv.addEventListener('pointerup',e=>{if(!down||!mesh||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const r=cv.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),C);const h=ray.intersectObject(mesh,true)[0];if(!h)return
 for(const n of['LeftShoulder','RightShoulder','LeftArm','RightArm']){const bp=B[n]?.getWorldPosition(new THREE.Vector3());if(bp&&bp.distanceTo(h.point)<.16){tapBone('RightArm');window._tapped=performance.now();act(6);return}}})
