@@ -171,7 +171,7 @@ function stop(){if(rec){let r=rec;rec=null;r.abort();$('.mic').textContent='🎙
 function render(){
 stop();hush();clearTimeout(timer);awake=false;scrollTo(0,0)
 i=location.hash.length===2?letters.indexOf(location.hash[1]):-1
-if(i<0){$('#app').innerHTML=`<label>EMERGENCY ROOM　/　01</label><h1>選擇病人</h1><p>選擇一位病人，開始觀察與互動。</p><div class="grid">${colors.map((c,n)=>`<button class="card" onclick="location.hash='${letters[n]}'"><div class="scan" style="--t:#${c}99"><img class="thumb" alt="" src="thumbs/${letters[n]}.jpg"></div><footer>病人 ${letters[n]}<span>→</span></footer></button>`).join('')}</div>`;return}
+if(i<0){$('#app').innerHTML=`<label>EMERGENCY ROOM　/　01</label><h1>選擇病人</h1><p>選擇一位病人，開始觀察與互動。</p><div class="grid">${colors.map((c,n)=>`<button class="card" onclick="location.hash='${letters[n]}'"><div class="scan" style="--t:#${c}99"><img class="thumb" alt="" src="thumbs/${letters[n]}.jpg"></div><footer>病人 ${letters[n]}<span>→</span></footer></button>`).join('')}</div>`;hush();window.drop3d?.();return}
 $('#app').innerHTML=`<div class="row"><h1>病人 ${letters[i]}</h1><button onclick="location.hash=''">← 返回選人</button></div><div class="exam"><div class="scan stage">${figure(i,true)}${M3D[i]?`<canvas class="c3"></canvas><svg class="tap" viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="gl" x1="0" x2="1"><stop stop-color="#5aa9e6"/><stop offset=".55" stop-color="#8fd0ff"/><stop offset="1" stop-color="#3c86c4"/></linearGradient></defs><path fill="url(#gl)" stroke="#2a6a9e" stroke-width="3" d="M38 140c-8-18-22-34-28-52-4-10 6-16 14-8l14 16V30c0-8 12-8 12 0v40V18c0-8 12-8 12 0v52V24c0-8 12-8 12 0v48V36c0-8 12-8 12 0v56c0 22-6 36-14 48z"/><path d="M44 120h50" stroke="#2a6a9e" stroke-width="3" opacity=".5"/><path d="M50 12q6-4 10 0M74 18q6-4 10 0" stroke="#fff" stroke-width="3" opacity=".5" fill="none"/></svg><button class="viewbtn" type="button">🔒 視角已固定</button><p class="hint3">點肩膀＝按壓</p>`:""}</div><div class="panel"><div class="reply" aria-live="polite"><label></label><article></article></div><button class="mic" onclick="listen()">🎙 點一下說話</button><aside>點一下麥克風，再對病人說話。</aside><div class="controls" ${developer?"":"hidden"}>${actions.map((a,j)=>j===2||j===6||(j===8&&i!==4)?'':`<button onclick="act(${j})">${a}</button>`).join('')}<button class="mutebtn2" onclick="toggleMute()">${window._mute?'🔇 背景音已關（關主）':'🔊 關掉背景音（關主）'}</button></div></div></div>`
 if(M3D[i]){$('.stage').classList.add('has3d');window.load3d?window.load3d(M3D[i],i):window._pend=[M3D[i],i]}else window.drop3d?.()
 act(0)}
@@ -192,11 +192,22 @@ svg.querySelectorAll('.hand').forEach(h=>{h.classList.toggle('fist',a===5&&able)
 clearTimeout(window._sv);if(push)window._sv=setTimeout(()=>{arm.style.transform='';fore.style.transform=''},1800)
 if(!i)for(let j=0;j<2;j++)$('#leg0'+j).setAttribute('transform',rigid?'':'rotate(4 134 280)')
 ;const full=$('article').textContent;window.pose3d?.(a,full,able);if(!(VOICE[i]||[]).includes(a))typeOut(full,[...full].length*(/「/.test(full)?110:45));else $('article').textContent='';playVoice(a,full)}
-let tw=0;function typeOut(txt,ms){clearInterval(tw);const el=$('article'),ch=[...txt],n=ch.length;let k=0;el.textContent='';const step=Math.max(25,ms/n);tw=setInterval(()=>{k++;el.textContent=ch.slice(0,k).join('');if(k>=n)clearInterval(tw)},step)}
+let tw=0,twR=null
+function typeOut(txt,ms){clearInterval(tw);const el=$('article'),ch=[...txt],n=ch.length;let k=0;el.textContent='';const t0=performance.now()
+const run=step=>{clearInterval(tw);tw=setInterval(()=>{k++;el.textContent=ch.slice(0,k).join('');if(k>=n){clearInterval(tw);twR=null}},step)}
+run(n?Math.max(25,ms/n):25)
+// 語音檔的真正長度要等 metadata 才知道。等它才開始顯示的話，聽對了畫面卻一片空白，
+// 看起來像沒反應。所以先用估計速度跑起來，長度一知道就用剩下的時間重算速度，不從頭來過。
+twR=total=>{if(k>=n)return;const left=Math.max(0,total-(performance.now()-t0));run(Math.max(25,left/(n-k)))}}
 let vo;function hush(){try{vo?.pause()}catch{};vo=null;clearTimeout(window._sv)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hush();stop();window.ambHush?.()}else window.ambWake?.()})
 window.addEventListener('pagehide',()=>{hush();window.ambHush?.()})
-function playVoice(a,full){try{vo?.pause()}catch{};vo=null;if(!(VOICE[i]||[]).includes(a))return;const v=vo=new Audio('voice/'+letters[i]+a+'.mp3');let started=false;const go=ms=>{if(started||vo!==v)return;started=true;typeOut(full||'',ms)};v.onloadedmetadata=()=>{window.talkFor?.(v.duration*1000);go(v.duration*1000)};setTimeout(()=>go([...(full||'')].length*110),900);v.play().catch(()=>go([...(full||'')].length*110))}
+function playVoice(a,full){try{vo?.pause()}catch{};vo=null;if(!(VOICE[i]||[]).includes(a))return
+const v=vo=new Audio('voice/'+letters[i]+a+'.mp3')
+// 字幕立刻跑起來，不等語音檔
+typeOut(full||'',[...(full||'')].length*110)
+v.onloadedmetadata=()=>{if(vo!==v)return;window.talkFor?.(v.duration*1000);twR?.(v.duration*1000)}
+v.play().catch(()=>{})}
 function match(q){
 return [/觀察/,/呼喚|先生|醒|眼|聽|你好|哈囉|在嗎/,null,/哪裡|哪裏|哪兒|什麼地方|地點|在哪/,/時間|時候|幾點|幾月|幾年|幾號|哪一天|星期|季節|現在是/,/握|抓|捏/,null,/舉|抬手|抬起/,/站/].reduce((v,r,k)=>r?.test(q)&&!(k===4&&v===3)&&!(k===8&&i!==4)?k:v,-1)}
 let dict=null;window.claude?.use?.('dictation').then(d=>{dict=d;if(d){dictSetup()}}).catch(()=>{})
@@ -293,9 +304,22 @@ clearTimeout(window._r1);if(name==='push'&&!(cfg.poses||{}).push){tau=170;setPos
 const speaks=/「/.test(text||'')||a===2&&text&&text.startsWith('（病人正確');if(speaks)talkUntil=now+Math.min(4200,900+(text||'').length*110);else talkUntil=0
 if(a===1&&cfg.nod!==false&&speaks)nodUntil=now+1100}
 function settle(cfg){tau=650;setPose('rest');const lie=cfg.bed==='lie';if(tgt.Head)tgt.Head.multiply(E(lie?.12:.16,0,lie?0:.05));if(!lie&&tgt.Spine02)tgt.Spine02.multiply(E(.07,0,0));if(!lie&&tgt.Spine01)tgt.Spine01.multiply(E(.04,0,0));hold=setTimeout(()=>{tau=1100;setPose('rest')},1300)}
-let ambA=null,ambT=0,ambC=null;function ambStart(){ambStop();if(window._mute)return;try{ambA=new Audio('voice/amb.mp3');ambA.loop=true;ambA.volume=.28;ambA.play().catch(()=>{})}catch{};try{ambC=ambC||new (window.AudioContext||window.webkitAudioContext)();ambC.resume?.();const beep=()=>{const o=ambC.createOscillator(),g=ambC.createGain(),t=ambC.currentTime;o.type='square';o.frequency.value=1450;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.004);g.gain.setValueAtTime(.05,t+.07);g.gain.exponentialRampToValueAtTime(.0005,t+.1);o.connect(g).connect(ambC.destination);o.start(t);o.stop(t+.11)};beep();ambT=setInterval(beep,60000/MONHR)}catch{}
+let ambA=null,ambB=null,ambT=0,ambD=0,ambC=null
+// 環境音檔只有 20 秒，單純 loop 會一直聽到同一個接縫，聽幾輪就很煩。
+// 疊兩層同一個檔案：第二層放慢 6%、起點錯開 11 秒，兩層的接縫永遠對不在一起，
+// 再讓兩層的音量用 37 秒和 53 秒兩個不同週期緩慢起伏。實際重複週期從 20 秒拉到五分半以上。
+// 監視器嗶聲完全不動，也不加其他嗶聲——它的速度等於設計心率，參賽者要靠它數脈搏，
+// 多加一個音高不同的嗶聲會害他們數錯。
+function ambLayer(rate,at,vol){const a=new Audio('voice/amb.mp3');a.loop=true;a.volume=vol;a.playbackRate=rate
+a.addEventListener('loadedmetadata',()=>{try{a.currentTime=at%(a.duration||20)}catch{}},{once:true})
+a.play().catch(()=>{});return a}
+function ambStart(){ambStop();if(window._mute)return
+try{ambA=ambLayer(1,0,.20);ambB=ambLayer(.94,11,.13);const t0=performance.now()
+ambD=setInterval(()=>{const s=(performance.now()-t0)/1000
+if(ambA)ambA.volume=Math.max(0,.20+.05*Math.sin(s*2*Math.PI/37))
+if(ambB)ambB.volume=Math.max(0,.13+.05*Math.sin(s*2*Math.PI/53+1.7))},900)}catch{};try{ambC=ambC||new (window.AudioContext||window.webkitAudioContext)();ambC.resume?.();const beep=()=>{const o=ambC.createOscillator(),g=ambC.createGain(),t=ambC.currentTime;o.type='square';o.frequency.value=1450;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.004);g.gain.setValueAtTime(.05,t+.07);g.gain.exponentialRampToValueAtTime(.0005,t+.1);o.connect(g).connect(ambC.destination);o.start(t);o.stop(t+.11)};beep();ambT=setInterval(beep,60000/MONHR)}catch{}
  setTimeout(()=>ambHint(ambBlocked()),900)}
-function ambStop(){try{ambA?.pause()}catch{};ambA=null;clearInterval(ambT);ambT=0;if(typeof ambHint==='function')ambHint(false)}
+function ambStop(){for(const a of [ambA,ambB]){try{a?.pause()}catch{}};ambA=ambB=null;clearInterval(ambT);ambT=0;clearInterval(ambD);ambD=0;if(typeof ambHint==='function')ambHint(false)}
 // 瀏覽器會擋掉沒有使用者互動的自動播放（直接開網址或重新整理時）。
 // 任何一次點擊、觸控或按鍵都拿來喚醒音訊並補播背景音，不然心跳嗶聲這個線索會整個消失。
 let ambHintEl=null
@@ -364,10 +388,6 @@ for(const sd of['Right','Left']){const h=bp(sd+'Hand'),f=bp(sd+'ForeArm');segs.p
 const pos=mesh.geometry.attributes.position,si=mesh.geometry.attributes.skinIndex,sw=mesh.geometry.attributes.skinWeight,v=new THREE.Vector3(),c=new THREE.Vector3()
 for(let k=0;k<pos.count;k++){let has=false;for(let j=0;j<4;j++)if(armIdx.has(si.getComponent(k,j))&&sw.getComponent(k,j)>0)has=true;if(!has)continue;v.fromBufferAttribute(pos,k);if(low){if(v.y>hipY+.06)continue;let dh=1e9;for(const sg of segs.slice(4)){sg[0].closestPointToPoint(v,true,c);dh=Math.min(dh,c.distanceTo(v))}if(dh<.12)continue}let d=1e9;for(const[l]of segs){l.closestPointToPoint(v,true,c);d=Math.min(d,c.distanceTo(v))}if(d<thr)continue
 for(let j=0;j<4;j++)if(armIdx.has(si.getComponent(k,j)))si.setComponent(k,j,sp)}si.needsUpdate=true}
-// 綁定姿勢下袖子碰到袍子或大腿時，Meshy 會把兩塊熔成同一個三角形。
-// 手一抬，那個三角形就被拉成一根長尖刺（H 的官袍寬袖最嚴重，被拉到 100 倍以上）。
-// 一個三角形同時跨到手臂和下半身，解剖上不可能，直接刪掉。
-// （左右手交界不能刪：鎖骨中間本來就是左右肩相接，刪掉胸口會破洞。）
 // 綁定姿勢下量不出來的熔接：Meshy 把長袍裙襬熔在大腿上，H 一坐下大腿轉 90 度，
 // 熔住的三角形就被拉成尖刺，側面看得到一叢黑色碎片。
 // 要等實際姿勢擺好才知道哪些被拉爛。真實衣物不會被拉長 6 倍，拉過頭的一定是熔接。
@@ -393,23 +413,7 @@ keep.push(idx.getX(t),idx.getX(t+1),idx.getX(t+2))}
 if(n)g.setIndex(new THREE.Uint32BufferAttribute(keep,1))
 try{apply('rest')}catch(e){}
 window._cull=n;return n}
-function cut(){const sk=mesh.skeleton,g=mesh.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,idx=g.index
-if(!idx||!si)return 0
-const ix=n=>B[n]?sk.bones.indexOf(B[n]):-1,S=a=>new Set(a.map(ix).filter(i=>i>=0))
-const RA=S(['RightShoulder','RightArm','RightForeArm','RightHand']),LA=S(['LeftShoulder','LeftArm','LeftForeArm','LeftHand'])
-// Hips 一起算：上臂熔在袍子腰上的三角形也是不可能的
-const LG=S(['Hips','LeftUpLeg','LeftLeg','LeftFoot','RightUpLeg','RightLeg','RightFoot'])
-if(!RA.size||!LA.size)return 0
-const grp=k=>{let best=-1,bw=0
-for(let j=0;j<4;j++){const w=sw.getComponent(k,j);if(w>bw){bw=w;best=si.getComponent(k,j)}}
-return RA.has(best)?1:LA.has(best)?2:LG.has(best)?4:0}
-const keep=[];let n=0
-for(let t=0;t<idx.count;t+=3){const a=idx.getX(t),b=idx.getX(t+1),c=idx.getX(t+2)
-const m=grp(a)|grp(b)|grp(c)
-if((m&3)&&(m&4)){n++;continue}
-keep.push(a,b,c)}
-if(n)g.setIndex(new THREE.Uint32BufferAttribute(keep,1))
-window._cut=n;return n}
+
 function scrub(){const sk=mesh.skeleton,g=mesh.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,ix=n=>B[n]?sk.bones.indexOf(B[n]):-1
 const S=a=>new Set(a.map(ix).filter(i=>i>=0))
 const LA=S(['LeftShoulder','LeftArm','LeftForeArm','LeftHand']),RA=S(['RightShoulder','RightArm','RightForeArm','RightHand'])
@@ -507,7 +511,7 @@ S=new THREE.Scene();S.background=new THREE.Color(0xdfe8e6);S.add(makeRoom(window
 C=new THREE.PerspectiveCamera(30,1,.05,50);O=new OrbitControls(C,cv);O.enablePan=false;O.enableDamping=true;O.minDistance=.8;O.maxDistance=5.5;O.maxPolarAngle=Math.PI*.55;O.minAzimuthAngle=-1.25;O.maxAzimuthAngle=1.25;O.minPolarAngle=.45
 const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!R)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};new ResizeObserver(fit).observe(cv);fit()
 const cfg=window.P3D[id]||{};loadG(u,g=>{if(pid!==id)return;M=g.scene;S.add(M);B={};M.traverse(o=>{if(o.isBone)B[o.name]=o;if(o.isSkinnedMesh){mesh=o;o.frustumCulled=false}});rest={};for(const k in B)rest[k]=B[k].quaternion.clone()
-unglue(.16);scrub();cut();if(cfg.unskin)unskin(cfg.unskin,cfg.unskinLow);if(cfg.firmHand)firmHand(cfg.firmHand);J=addJaw();M.updateMatrixWorld(true);if(J)attach()
+unglue(.16);scrub();if(cfg.unskin)unskin(cfg.unskin,cfg.unskinLow);if(cfg.firmHand)firmHand(cfg.firmHand);J=addJaw();M.updateMatrixWorld(true);if(J)attach()
 setPose('rest');for(const k in tgt)B[k].quaternion.copy(tgt[k]);M.updateMatrixWorld(true)
 if(cfg.bed==='lie'){M.quaternion.setFromEuler(new THREE.Euler(-Math.PI/2,Math.PI/2+LYAW,0,'YXZ'));M.updateMatrixWorld(true);setPose('rest');for(const k in tgt)B[k].quaternion.copy(tgt[k]);M.updateMatrixWorld(true);const hp=B.Hips.getWorldPosition(new THREE.Vector3());M.position.add(new THREE.Vector3(-hp.x-.08*Math.cos(LYAW),.74+(cfg.lift||.16)-hp.y,-hp.z+.08*Math.sin(LYAW)));M.updateMatrixWorld(true);mesh.skeleton.update();{const v=new THREE.Vector3(),n=mesh.geometry.attributes.position.count,ys=[];for(let k=0;k<n;k+=3){mesh.getVertexPosition(k,v);v.applyMatrix4(mesh.matrixWorld);ys.push(v.y)}ys.sort((a,b)=>a-b);M.position.y-=ys[Math.floor(ys.length*.02)]-.69;M.updateMatrixWorld(true)}}
 if(cfg.bed==='sit'){const hp=B.Hips.getWorldPosition(new THREE.Vector3());{const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];for(const mt of mats){mt.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','vec4 wq=modelMatrix*vec4(transformed,1.0);float fz=smoothstep(.06,-.005,wq.z),fy=smoothstep(.60,.53,wq.y);wq.y=mix(wq.y,.53+(wq.y-.53)*.04,fz*fy);float fb=smoothstep(.42,.50,wq.y)*smoothstep(.86,.78,wq.y);wq.z=mix(wq.z,max(wq.z,-.13),fb);vec4 mvPosition=viewMatrix*wq;gl_Position=projectionMatrix*mvPosition;')};mt.needsUpdate=true}}M.position.y+=.615-hp.y;M.position.z+=-.08-hp.z;M.updateMatrixWorld(true)
